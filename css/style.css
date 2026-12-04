@@ -190,9 +190,80 @@ body {
 
 /* ================= HERO ================= */
 
+.hero {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 90vh;
+    padding: 4rem 1.5rem;
+    text-align: center;
+    background-color: var(--color-negro);
+    overflow: hidden;
+}
 
+/* La foto ocupa todo el hero, como un fondo */
+.hero__foto {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
 
+/* Capa oscura encima de la foto */
+.hero::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.2);
+    z-index: 1;
+}
 
+.hero__contenido {
+    position: relative;
+    z-index: 2; /* el texto queda encima de la foto */
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.hero__titulo {
+    font-family: "Permanent Marker", cursive;
+    font-size: clamp(4rem, 10vw, 8rem);
+    font-weight: var(--regular);
+    line-height: 1;
+    letter-spacing: 0.05em;
+    color: #F4F2EC;
+}
+
+.hero__boton {
+    display: inline-block;
+    width: 20rem;
+    max-width: 100%;
+    margin-top: 2rem;
+    padding: 1.1rem 0;
+    background-color: var(--color-coral);
+    border-radius: 2px;
+    font-size: 0.95rem;
+    font-weight: var(--medium);
+    color: var(--color-blanco);
+    text-decoration: none;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.hero__boton:hover {
+    filter: brightness(1.1);
+    transform: translateY(-2px);
+}
+
+.hero__texto {
+    margin-top: 1.2rem;
+    font-size: 0.95rem;
+    font-weight: var(--regular);
+    line-height: 1.3;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+}
 
 
 
