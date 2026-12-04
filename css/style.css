@@ -1,0 +1,359 @@
+
+:root {
+    --color-coral: #FF4C46;
+    --color-blanco: #FFFFFF;
+    --color-negro: #000000;
+
+    --fuente-principal: "Inter", sans-serif;
+    --regular: 400;
+    --medium: 500;
+    --bold: 700;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html,
+body {
+    max-width: 100%;
+    overflow-x: hidden;
+    font-family: var(--fuente-principal);
+    background-color: var(--color-coral);
+    color: var(--color-blanco);
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+.principal {
+    flex: 1;
+}
+
+/* ================= CABECERA Y MENÚ ================= */
+.cabecera {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    padding: 2rem 5rem 3.5rem 5rem;
+    background-color: var(--color-coral);
+    z-index: 100;
+}
+
+
+.cabecera__marca {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    justify-self: start;
+}
+
+.cabecera__logo {
+    display: inline-block;
+}
+
+.cabecera__logo img {
+    height: 2.2rem;
+    width: auto;
+    display: block;
+}
+
+.cabecera__edad {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 1.45rem;
+    height: 1.45rem;
+    border: 1px solid var(--color-blanco);
+    border-radius: 50%;
+    font-size: 0.55rem;
+    font-weight: var(--medium);
+    color: var(--color-blanco);
+    user-select: none;
+}
+
+
+.menu {
+    display: flex;
+    align-items: center;
+    gap: 2.2rem;
+    justify-self: center;
+}
+
+.menu__item {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.menu__titulo {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: var(--fuente-principal);
+    font-size: 0.85rem;
+    font-weight: var(--medium);
+    color: var(--color-blanco);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+}
+
+.menu__titulo::after {
+    content: "▾";
+    font-size: 0.75rem;
+    display: inline-block;
+    transition: transform 0.25s ease;
+}
+
+.menu__titulo.abierto::after {
+    transform: rotate(180deg);
+}
+
+
+.menu__contenido {
+    display: none;
+    position: absolute;
+    top: calc(100% + 0.5rem);
+    left: 0;
+    min-width: 8.5rem;
+    background-color: var(--color-coral);
+    padding: 0.4rem 0.6rem 0.6rem 0;
+    z-index: 200;
+}
+
+.menu__contenido a {
+    display: block;
+    font-size: 0.75rem;
+    font-weight: var(--regular);
+    line-height: 1.6;
+    color: var(--color-blanco);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.menu__enlace {
+    font-size: 0.85rem;
+    font-weight: var(--medium);
+    color: var(--color-blanco);
+    text-decoration: none;
+}
+
+.menu__enlace--activo {
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+}
+
+.menu__enlace:hover,
+.menu__contenido a:hover,
+.menu__titulo:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+}
+
+.cabecera__acciones {
+    display: flex;
+    align-items: center;
+    gap: 1.2rem;
+    justify-self: end;
+}
+
+.cabecera__buscar,
+.menu-btn {
+    background: none;
+    border: none;
+    color: var(--color-blanco);
+    font-size: 1rem;
+    cursor: pointer;
+    padding: 0.2rem;
+    transition: opacity 0.2s ease;
+}
+
+.cabecera__buscar:hover,
+.menu-btn:hover {
+    opacity: 0.75;
+}
+
+.menu-btn {
+    display: none;
+    font-size: 1.3rem;
+}
+
+
+
+
+
+
+/* ================= FOOTER ================= */
+.pie {
+    background-color: var(--color-negro);
+    color: var(--color-blanco);
+    padding: 3.5rem 5rem 2.5rem 5rem;
+}
+
+.pie__columnas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4rem;
+    margin-bottom: 3rem;
+}
+
+.pie__titulo {
+    font-size: 0.8rem;
+    font-weight: var(--bold);
+    margin-bottom: 0.9rem;
+    color: var(--color-blanco);
+}
+
+.pie__lista {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.45rem;
+}
+
+.pie__lista li {
+    font-size: 0.75rem;
+    font-weight: var(--regular);
+    color: var(--color-blanco);
+    line-height: 1.4;
+}
+
+.pie__lista a {
+    color: var(--color-blanco);
+    text-decoration: none;
+    transition: opacity 0.2s ease;
+}
+
+.pie__lista a:hover {
+    text-decoration: underline;
+    opacity: 0.85;
+}
+
+
+.pie__inferior {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: end;
+    gap: 1.5rem;
+}
+
+.pie__centro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.9rem;
+}
+
+.pie__redes {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.pie__redes i {
+    color: var(--color-blanco);
+    font-size: 0.95rem;
+}
+
+.pie__copy {
+    font-size: 0.7rem;
+    font-weight: var(--regular);
+    color: var(--color-blanco);
+}
+
+.pie__logo {
+    justify-self: end;
+}
+
+.pie__logo img {
+    height: 2rem;
+    width: auto;
+    display: block;
+}
+
+
+
+
+/* ================= RESPONSIVE: TABLET (<= 1024px) ================= */
+@media (max-width: 1024px) {
+    .cabecera {
+        padding: 1.8rem 2.5rem 3rem 2.5rem;
+    }
+
+    .pie {
+        padding: 3rem 2.5rem 2rem 2.5rem;
+    }
+
+    .pie__columnas {
+        gap: 2.5rem;
+    }
+}
+
+/* ================= RESPONSIVE: MÓVIL (<= 768px) ================= */
+@media (max-width: 768px) {
+    .cabecera {
+        grid-template-columns: auto auto;
+        justify-content: space-between;
+        padding: 1.25rem 1.5rem;
+    }
+
+    .menu-btn {
+        display: inline-block;
+    }
+
+  
+    .menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+        background-color: var(--color-coral);
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 1rem;
+        padding: 1rem 1.5rem 1.5rem 1.5rem;
+        border-top: 1px solid rgba(255, 255, 255, 0.25);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
+    }
+
+    .menu__contenido {
+        position: static;
+        padding: 0.5rem 0 0 0.9rem;
+    }
+
+    .pie {
+        padding: 2.5rem 1.5rem 2rem 1.5rem;
+    }
+
+    .pie__columnas {
+        flex-direction: column;
+        gap: 2rem;
+        margin-bottom: 2.5rem;
+    }
+
+    .pie__inferior {
+        grid-template-columns: 1fr;
+        justify-items: center;
+        text-align: center;
+        gap: 2rem;
+    }
+
+    .pie__vacio {
+        display: none;
+    }
+
+    .pie__logo {
+        justify-self: center;
+    }
+}
