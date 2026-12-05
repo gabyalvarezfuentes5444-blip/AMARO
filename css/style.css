@@ -279,7 +279,7 @@ body {
     right: 2.5rem;
 }
 
-/* ================= 2 y 4. ACORDEONES ================= */
+/* ================= ACORDEONES ================= */
 .acordeon-seccion {
     width: 100%;
     background-color: var(--color-coral);
@@ -336,7 +336,19 @@ body {
     color: var(--color-blanco);
 }
 
-/* ================= 3. MAPA LEAFLET ================= */
+
+/* Acordeón con mapa */
+.acordeon__contenido--mapa {
+    padding: 0;
+}
+
+.acordeon__contenido--mapa p {
+    padding: 0 5rem 1.4rem 5rem;
+}
+
+
+
+/* ================= 3. MAPA ================= */
 .mapa-seccion {
     width: 100%;
     position: relative;
@@ -557,7 +569,7 @@ body {
     display: block;
 }
 
-/* ================= RESPONSIVE: TABLET (<= 1024px) ================= */
+/* ================= RESPONSIVE TABLET ================= */
 @media (max-width: 1024px) {
     .cabecera {
         min-height: 10rem;
@@ -604,9 +616,13 @@ body {
     .pie__logo {
         justify-self: center;
     }
+
+    .acordeon__contenido--mapa p {
+    padding: 0 2.5rem 1.4rem 2.5rem;
+}
 }
 
-/* ================= RESPONSIVE: MÓVIL (<= 768px) ================= */
+/* ================= RESPONSIVE MÓVIL ================= */
 @media (max-width: 768px) {
     .cabecera {
         grid-template-columns: auto auto;
@@ -690,4 +706,6 @@ body {
         flex-direction: column;
         gap: 1.8rem;
     }
+
+    
 }

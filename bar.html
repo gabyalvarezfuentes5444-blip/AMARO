@@ -1,235 +1,229 @@
-    <!DOCTYPE html>
-    <html lang="es">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Amaro Bar</title>
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Amaro Bar</title>
 
-        <!-- Tipografia Inter -->
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- Tipografia Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
 
-        <!-- Iconos -->
-        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
 
-        <!-- librerías -->
-        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
-        <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+    <!-- Librerías -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
 
-        <!-- CSS -->
-        <link rel="stylesheet" href="css/style.css">
-    </head>
-    <body>
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
 
-        <!-- ================= CABECERA Y MENU ================= -->
-        <header class="cabecera">
-            <div class="cabecera__marca">
-                <a href="index.html" class="cabecera__logo" aria-label="Inicio Amaro">
-                    <img src="img/logo menu.png" alt="Logo Amaro">
-                </a>
-                <span class="cabecera__edad" aria-label="Solo mayores de 18 años">+18</span>
-            </div>
+    <!-- ================= CABECERA Y MENU ================= -->
+    <header class="cabecera">
+        <div class="cabecera__marca">
+            <a href="index.html" class="cabecera__logo" aria-label="Inicio Amaro">
+                <img src="img/logo%20menu.png" alt="Logo Amaro">
+            </a>
+            <span class="cabecera__edad" aria-label="Solo mayores de 18 años">+18</span>
+        </div>
 
-            <nav class="menu" aria-label="Navegación principal">
-                <div class="menu__item">
-                    <button type="button" class="menu__titulo" aria-expanded="false">
-                        <span>Perfil</span>
-                    </button>
-                    <div class="menu__contenido">
-                        <a href="#">Mi Feed</a>
-                        <a href="#">Matches (3)</a>
-                        <a href="#">Buscar matches</a>
-                    </div>
-                </div>
-
-                <a href="bar.html" class="menu__enlace menu__enlace--activo">Amaro Bar</a>
-            </nav>
-
-            <div class="cabecera__acciones">
-                <button type="button" class="cabecera__buscar" aria-label="Buscar">
-                    <i class="fa-solid fa-magnifying-glass"></i>
+        <nav class="menu" aria-label="Navegación principal">
+            <div class="menu__item">
+                <button type="button" class="menu__titulo" aria-expanded="false">
+                    <span>Perfil</span>
                 </button>
+                <div class="menu__contenido">
+                    <a href="#">Mi Feed</a>
+                    <a href="#">Matches</a>
+                    <a href="#">Buscar matches</a>
+                </div>
+            </div>
 
-                <button type="button" class="menu-btn" aria-label="Abrir menú">
-                    <i class="fa-solid fa-bars"></i>
+            <a href="bar.html" class="menu__enlace menu__enlace--activo">Amaro Bar</a>
+        </nav>
+
+        <div class="cabecera__acciones">
+            <button type="button" class="cabecera__buscar" aria-label="Buscar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+            <button type="button" class="menu-btn" aria-label="Abrir menú">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ================= CONTENIDO ================= -->
+    <main class="principal">
+
+        <!-- 1. CARRUSEL HERO -->
+        <section class="carrusel" aria-label="Galería de Amaro Bar">
+            <h1 class="sr-only">Amaro Bar — Coctelería y Espacio Seguro en Madrid</h1>
+
+            <div class="carrusel__contenedor">
+                <img src="img/carrusel%201.png" alt="Dos personas brindando con cócteles en Amaro Bar" class="slide">
+                <img src="img/carrusel%202.png" alt="Barman agitando una coctelera en la barra" class="slide">
+                <img src="img/carrusel%203.png" alt="Ambiente nocturno con iluminación cálida en Amaro Bar" class="slide">
+                <img src="img/carrusel%204.png" alt="Coctelero preparando una bebida con cítricos" class="slide">
+                <img src="img/carrusel%205.png" alt="Mesa con dos cócteles de autor" class="slide">
+                <img src="img/carrusel%206.png" alt="Tocadiscos con vinilo en la cabina de música" class="slide">
+                <img src="img/carrusel%207.png" alt="Detalle de cóctel servido con espuma y cítricos" class="slide">
+
+                <div class="carrusel__marca">
+                    <img src="img/logo_carrusel.png" alt="Amaro">
+                </div>
+
+                <button type="button" id="anterior" class="carrusel__btn carrusel__btn--prev" aria-label="Imagen anterior">
+                    <i class="fa-solid fa-caret-left"></i>
+                </button>
+                <button type="button" id="siguiente" class="carrusel__btn carrusel__btn--next" aria-label="Imagen siguiente">
+                    <i class="fa-solid fa-caret-right"></i>
                 </button>
             </div>
-        </header>
+        </section>
 
-        <!-- ================= CONTENIDO PRINCIPAL ================= -->
-        <main class="principal">
-
-            <!-- 1. CARRUSEL HERO -->
-            <section class="carrusel" aria-label="Galería de Amaro Bar">
-                <h1 class="sr-only">Amaro Bar — Coctelería y Espacio Seguro en Madrid</h1>
-
-                <div class="carrusel__contenedor">
-                    <img src="img/carrusel 1.png" alt="Dos personas brindando con cócteles en Amaro Bar" class="slide">
-                    <img src="img/carrusel 2.png" alt="Barman agitando una coctelera en la barra" class="slide">
-                    <img src="img/carrusel 3.png" alt="Ambiente nocturno con iluminación cálida en Amaro Bar" class="slide">
-                    <img src="img/carrusel 4.png" alt="Coctelero preparando una bebida con cítricos" class="slide">
-                    <img src="img/carrusel 5.png" alt="Mesa con dos cócteles de autor" class="slide">
-                    <img src="img/carrusel 6.png" alt="Tocadiscos con vinilo en la cabina de música" class="slide">
-                    <img src="img/carrusel 7.png" alt="Detalle de cóctel servido con espuma y cítricos" class="slide">
-
-                    <div class="carrusel__marca">
-                        <img src="img/logo_carrusel.png" alt="Amaro">
-                    </div>
-
-                    <button type="button" id="anterior" class="carrusel__btn carrusel__btn--prev" aria-label="Imagen anterior">
-                        <i class="fa-solid fa-caret-left"></i>
-                    </button>
-                    <button type="button" id="siguiente" class="carrusel__btn carrusel__btn--next" aria-label="Imagen siguiente">
-                        <i class="fa-solid fa-caret-right"></i>
-                    </button>
-                </div>
-            </section>
-
-            <!-- 2. ACORDEÓN SUPERIOR -->
-            <section class="acordeon-seccion" aria-label="Información práctica del bar">
-                <div class="acordeon__item">
-                    <button type="button" class="acordeon__titulo" aria-expanded="false">
-                        <span>OPCIONES DE SERVICIOS</span>
-                        <i class="fa-solid fa-caret-up acordeon__icono" aria-hidden="true"></i>
-                    </button>
-                    <div class="acordeon__contenido">
-                        <p>Buenos cócteles · Música en directo · Ideal para bailar</p>
-                    </div>
-                </div>
-
-                <div class="acordeon__item">
-                    <button type="button" class="acordeon__titulo abierto" aria-expanded="true">
-                        <span>HORARIO</span>
-                        <i class="fa-solid fa-caret-up acordeon__icono" aria-hidden="true"></i>
-                    </button>
-                    <div class="acordeon__contenido acordeon__contenido--activo">
-                        <p>Fines de semana. Viernes de 19:30 a 02:00; sábados de 19:30 a 02:00; domingos de 19:30 a 02:00.</p>
-                    </div>
-                </div>
-
-                <div class="acordeon__item">
-                    <button type="button" class="acordeon__titulo abierto" aria-expanded="true">
-                        <span>DÓNDE ENCONTRARNOS</span>
-                        <i class="fa-solid fa-caret-up acordeon__icono" aria-hidden="true"></i>
-                    </button>
-                    <div class="acordeon__contenido acordeon__contenido--activo">
-                        <p>C. De San Mateo, 6, Centro, 28004 Madrid</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 3. MAPA INTERACTIVO -->
-            <section id="mapa" class="mapa-seccion" aria-label="Ubicación de Amaro Bar en Madrid">
-                <div id="mapa-bar" class="mapa-bar"></div>
-            </section>
-
-            <!-- 4. ACORDEÓN INFERIOR -->
-            <section class="acordeon-seccion" aria-label="Protocolo de acceso y seguridad">
-                <div class="acordeon__item">
-                    <button type="button" class="acordeon__titulo abierto" aria-expanded="true">
-                        <span>ACCESO</span>
-                        <i class="fa-solid fa-caret-up acordeon__icono" aria-hidden="true"></i>
-                    </button>
-                    <div class="acordeon__contenido acordeon__contenido--activo">
-                        <p>Acceso exclusivo con código de match enviado al correo. Nadie externo entra sin reserva verificada.</p>
-                    </div>
-                </div>
-
-                <div class="acordeon__item">
-                    <button type="button" class="acordeon__titulo abierto" aria-expanded="true">
-                        <span>SEGURIDAD</span>
-                        <i class="fa-solid fa-caret-up acordeon__icono" aria-hidden="true"></i>
-                    </button>
-                    <div class="acordeon__contenido acordeon__contenido--activo">
-                        <p>Personal de seguridad en puerta y sala: Ambiente cuidado, sin aglomeraciones y con salida independiente si alguien decide terminar la cita antes.</p>
-                    </div>
-                </div>
-            </section>
-
-            <!-- 5. NEWSLETTER -->
-            <section id="newsletter" class="newsletter" data-aos="fade-up">
-                <h2 class="newsletter__titulo">NEWSLETTER</h2>
-
-                <form id="form-newsletter" class="newsletter__form" novalidate>
-                    <div class="newsletter__campo">
-                        <label for="asunto">Asunto</label>
-                        <input type="text" id="asunto" name="asunto" required>
-                    </div>
-
-                    <div class="newsletter__campo">
-                        <label for="correo">Correo</label>
-                        <input type="email" id="correo" name="correo" required>
-                    </div>
-
-                    <div class="newsletter__campo">
-                        <label for="mensaje">Mensaje</label>
-                        <textarea id="mensaje" name="mensaje" rows="4" required></textarea>
-                    </div>
-
-                    <div class="newsletter__check">
-                        <input type="checkbox" id="aceptar-codigo" name="aceptar-codigo" required>
-                        <label for="aceptar-codigo">Acepto el Código de Conducta y Espacio Seguro</label>
-                    </div>
-
-                    <p id="newsletter-aviso" class="newsletter__aviso" aria-live="polite"></p>
-
-                    <button type="submit" class="newsletter__boton">Enviar</button>
-                </form>
-            </section>
-
-        </main>
-
-        <!-- ================= FOOTER ================= -->
-        <footer class="pie">
-            <div class="pie__columnas">
-                <div class="pie__bloque">
-                    <h2 class="pie__titulo">Nuestra empresa</h2>
-                    <ul class="pie__lista">
-                        <li>Términos y condiciones</li>
-                        <li>Política de Privacidad</li>
-                        <li><a href="#">Contacte con nosotros</a></li>
-                        <li><a href="bar.html">Mapa del sitio</a></li>
-                    </ul>
-                </div>
-
-                <div class="pie__bloque">
-                    <h2 class="pie__titulo">Su cuenta</h2>
-                    <ul class="pie__lista">
-                        <li><a href="#">Iniciar sesión</a></li>
-                        <li><a href="#">Crear una cuenta</a></li>
-                    </ul>
-                </div>
-
-                <div class="pie__bloque">
-                    <h2 class="pie__titulo">Información del bar</h2>
-                    <ul class="pie__lista">
-                        <li>Amaro</li>
-                        <li>España</li>
-                    </ul>
+        <!-- 2. ACORDEONES -->
+        <section class="acordeon-seccion" aria-label="Información del bar y seguridad">
+            <div class="acordeon__item">
+                <button type="button" class="acordeon__titulo" aria-expanded="false">
+                    <span>OPCIONES DE SERVICIOS</span>
+                    <i class="fa-solid fa-caret-up acordeon__icono" aria-hidden="true"></i>
+                </button>
+                <div class="acordeon__contenido">
+                    <p>Buenos cócteles · Música en directo · Ideal para bailar</p>
                 </div>
             </div>
 
-            <div class="pie__centro">
-                <div class="pie__redes" aria-label="Redes sociales">
-                    <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
-                    <i class="fa-brands fa-instagram" aria-hidden="true"></i>
-                    <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
-                    <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
-                    <i class="fa-brands fa-spotify" aria-hidden="true"></i>
+            <div class="acordeon__item">
+                <button type="button" class="acordeon__titulo" aria-expanded="false">
+                    <span>HORARIO</span>
+                    <i class="fa-solid fa-caret-up acordeon__icono" aria-hidden="true"></i>
+                </button>
+                <div class="acordeon__contenido">
+                    <p>Fines de semana. Viernes de 19:30 a 02:00; sábados de 19:30 a 02:00; domingos de 19:30 a 02:00.</p>
                 </div>
-                <p class="pie__copy">© 2026 - Amaro</p>
             </div>
 
-            <div class="pie__logo">
-                <img src="img/logo_carrusel.png" alt="Amaro">
+            <!-- Ubicación -->
+            <div id="mapa" class="acordeon__item">
+                <button type="button" class="acordeon__titulo" aria-expanded="false">
+                    <span>DÓNDE ENCONTRARNOS</span>
+                    <i class="fa-solid fa-caret-up acordeon__icono" aria-hidden="true"></i>
+                </button>
+                <div class="acordeon__contenido acordeon__contenido--mapa">
+                    <p>C. De San Mateo, 6, Centro, 28004 Madrid</p>
+                    <div id="mapa-bar" class="mapa-bar"></div>
+                </div>
             </div>
-        </footer>
 
-        <!-- Scripts -->
-        <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-        <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
-        <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
-        <script src="js/script.js"></script>
-    </body>
-    </html>
+            <div class="acordeon__item">
+                <button type="button" class="acordeon__titulo" aria-expanded="false">
+                    <span>ACCESO</span>
+                    <i class="fa-solid fa-caret-up acordeon__icono" aria-hidden="true"></i>
+                </button>
+                <div class="acordeon__contenido">
+                    <p>Acceso exclusivo con código de match enviado al correo. Nadie externo entra sin reserva verificada.</p>
+                </div>
+            </div>
+
+            <div class="acordeon__item">
+                <button type="button" class="acordeon__titulo" aria-expanded="false">
+                    <span>SEGURIDAD</span>
+                    <i class="fa-solid fa-caret-up acordeon__icono" aria-hidden="true"></i>
+                </button>
+                <div class="acordeon__contenido">
+                    <p>Personal de seguridad en puerta y sala: Ambiente cuidado, sin aglomeraciones y con salida independiente si alguien decide terminar la cita antes.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. NEWSLETTER -->
+        <section id="newsletter" class="newsletter" data-aos="fade-up">
+            <h2 class="newsletter__titulo">NEWSLETTER</h2>
+
+            <form id="form-newsletter" class="newsletter__form" novalidate>
+                <div class="newsletter__campo">
+                    <label for="asunto">Asunto</label>
+                    <input type="text" id="asunto" name="asunto" required>
+                </div>
+
+                <div class="newsletter__campo">
+                    <label for="correo">Correo</label>
+                    <input type="email" id="correo" name="correo" required>
+                </div>
+
+                <div class="newsletter__campo">
+                    <label for="mensaje">Mensaje</label>
+                    <textarea id="mensaje" name="mensaje" rows="4" required></textarea>
+                </div>
+
+                <div class="newsletter__check">
+                    <input type="checkbox" id="aceptar-codigo" name="aceptar-codigo" required>
+                    <label for="aceptar-codigo">Acepto el Código de Conducta y Espacio Seguro</label>
+                </div>
+
+                <p id="newsletter-aviso" class="newsletter__aviso" aria-live="polite"></p>
+
+                <button type="submit" class="newsletter__boton">Enviar</button>
+            </form>
+        </section>
+
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+    <footer class="pie">
+        <div class="pie__columnas">
+            <div class="pie__bloque">
+                <h2 class="pie__titulo">Nuestra empresa</h2>
+                <ul class="pie__lista">
+                    <li>Términos y condiciones</li>
+                    <li>Política de Privacidad</li>
+                    <li><a href="#newsletter">Contacte con nosotros</a></li>
+                    <li><a href="#mapa">Mapa del sitio</a></li>
+                </ul>
+            </div>
+
+            <div class="pie__bloque">
+                <h2 class="pie__titulo">Su cuenta</h2>
+                <ul class="pie__lista">
+                    <li><a href="#">Iniciar sesión</a></li>
+                    <li><a href="#">Crear una cuenta</a></li>
+                </ul>
+            </div>
+
+            <div class="pie__bloque">
+                <h2 class="pie__titulo">Información del bar</h2>
+                <ul class="pie__lista">
+                    <li>Amaro</li>
+                    <li>España</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="pie__centro">
+            <div class="pie__redes" aria-label="Redes sociales">
+                <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
+                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+                <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+                <i class="fa-brands fa-spotify" aria-hidden="true"></i>
+            </div>
+            <p class="pie__copy">© 2026 - Amaro</p>
+        </div>
+
+        <div class="pie__logo">
+            <img src="img/logo_carrusel.png" alt="Amaro">
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>

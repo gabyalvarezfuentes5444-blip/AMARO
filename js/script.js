@@ -82,24 +82,11 @@ $(document).ready(function () {
         });
     }
 
-    // ================= 3. ACORDEONES (SOLO UNO ABIERTO A LA VEZ) =================
-    $(".acordeon__titulo").on("click", function () {
-        var $titulo = $(this);
-        var $contenido = $titulo.next(".acordeon__contenido");
-        var estaAbierto = $titulo.hasClass("abierto");
+    // ================= 3. MAPA INTERACTIVO CON LEAFLET =================
+    var mapa = null;
 
-        // Cierra todos los demás acordeones de la página
-        $(".acordeon__contenido").not($contenido).stop(true, true).slideUp(250);
-        $(".acordeon__titulo").not($titulo).removeClass("abierto").attr("aria-expanded", "false");
-
-        // Abre o cierra el pulsado
-        $titulo.toggleClass("abierto").attr("aria-expanded", !estaAbierto);
-        $contenido.stop(true, true).slideToggle(250);
-    });
-
-    // ================= 4. MAPA INTERACTIVO CON LEAFLET =================
     if ($("#mapa-bar").length > 0 && typeof L !== "undefined") {
-        var mapa = L.map("mapa-bar", {
+        mapa = L.map("mapa-bar", {
             scrollWheelZoom: false
         }).setView([40.4258, -3.7003], 16);
 
@@ -117,11 +104,39 @@ $(document).ready(function () {
 
         L.marker([40.4258, -3.7003], { icon: iconoAmaro })
             .addTo(mapa)
-            .bindPopup("<strong>Amaro Bar</strong><br>C. de San Mateo, 6, Centro, 28004 Madrid")
-            .openPopup();
+            .bindPopup("<strong>Amaro Bar</strong><br>C. de San Mateo, 6, Centro, 28004 Madrid");
     }
 
-    // ================= 5. VALIDACIÓN NEWSLETTER =================
+    // ================= 4. ACORDEONES =================
+    $(".acordeon__titulo").on("click", function () {
+        var $titulo = $(this);
+        var $contenido = $titulo.next(".acordeon__contenido");
+        var estaAbierto = $titulo.hasClass("abierto");
+
+        // Cierra los demás acordeones
+        $(".acordeon__contenido").not($contenido).stop(true, true).slideUp(250);
+        $(".acordeon__titulo").not($titulo).removeClass("abierto").attr("aria-expanded", "false");
+
+        // Abre o cierra
+        $titulo.toggleClass("abierto").attr("aria-expanded", !estaAbierto);
+        $contenido.stop(true, true).slideToggle(250, function () {
+        
+            if (!estaAbierto && mapa && $contenido.find("#mapa-bar").length > 0) {
+                mapa.invalidateSize();
+                mapa.setView([40.4258, -3.7003], 16);
+            }
+        });
+    });
+
+    // Si pulsan mapa del sitio en el footer, abre automáticamente dónde encontrarnos
+    $('a[href="#mapa"]').on("click", function () {
+        var $botonMapa = $("#mapa .acordeon__titulo");
+        if (!$botonMapa.hasClass("abierto")) {
+            $botonMapa.trigger("click");
+        }
+    });
+
+    // ================= 5. NEWSLETTER =================
     $("#form-newsletter").on("submit", function (e) {
         e.preventDefault();
 
