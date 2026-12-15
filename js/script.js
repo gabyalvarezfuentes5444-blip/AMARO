@@ -29,7 +29,7 @@ $(document).ready(function () {
         }
     });
 
-    // ================= 2. CARRUSEL HERO (7 FOTOS, MISMA DINÁMICA) =================
+    // ================= 2. CARRUSEL HERO =================
     var slides = $(".slide");
     var botonNext = $("#siguiente");
     var botonPrev = $("#anterior");
@@ -172,5 +172,115 @@ $(document).ready(function () {
             once: true
         });
     }
+
+
+    // ================= 7. MODIFICAR Y CONFIRMAR CITAS (citas.html) =================
+    if ($(".citas").length > 0) {
+
+        // Cargar usuarios desde RandomUser con nuestras fotos
+        fetch("https://randomuser.me/api/?results=3&gender=female&nat=es")
+            .then(function (respuesta) {
+                if (!respuesta.ok) {
+                    throw new Error("No se pudieron cargar los perfiles");
+                }
+                return respuesta.json();
+            })
+            .then(function (datos) {
+                var $tarjetas = $(".cita-card");
+
+                datos.results.forEach(function (persona, indice) {
+                    var $card = $tarjetas.eq(indice);
+                    if ($card.length === 0) return;
+
+                
+                    var usuarioLimpio = (persona.name.first + persona.name.last)
+                        .toLowerCase()
+                        .normalize("NFD")
+                        .replace(/[\u0300-\u036f]/g, "")
+                        .replace(/\s+/g, "");
+                    var arroba = "@" + usuarioLimpio;
+
+                    
+                    $card.attr("data-usuario", arroba).data("usuario", arroba);
+                    $card.find(".cita-card__foto").attr("alt", "Foto de perfil de " + persona.name.first + " " + persona.name.last);
+
+                    if ($card.hasClass("cita-card--abierta")) {
+                        $card.find(".cita-card__texto").text("Concreta una cita con " + arroba + " en Amaro Bar");
+                    } else {
+                        $card.find(".cita-card__texto").text("Cita confirmada con " + arroba + " en Amaro Bar");
+                    }
+                });
+            })
+            .catch(function (error) {
+                console.warn("Usando datos de respaldo en citas:", error);
+            });
+
+        // Seleccionar filtros de cita
+        $(".cita-card__opcion").on("click", function () {
+            var $opcion = $(this);
+            $opcion
+                .addClass("cita-card__opcion--activa")
+                .attr("aria-pressed", "true")
+                .siblings(".cita-card__opcion")
+                .removeClass("cita-card__opcion--activa")
+                .attr("aria-pressed", "false");
+        });
+
+        // Abrir una cita confirmada para modificarla 
+        $(".cita-card__btn-modificar").on("click", function () {
+            var $card = $(this).closest(".cita-card");
+            var usuario = $card.data("usuario");
+
+            $(".cita-card").not($card).each(function () {
+                var $otra = $(this);
+                var otroUsuario = $otra.data("usuario");
+                $otra.removeClass("cita-card--abierta");
+                $otra.find(".cita-card__cuerpo").stop(true, true).slideUp(250);
+                $otra.find(".cita-card__acciones-cerrada").fadeIn(200);
+                $otra.find(".cita-card__texto").text("Cita confirmada con " + otroUsuario + " en Amaro Bar");
+            });
+
+            $card.addClass("cita-card--abierta");
+            $card.find(".cita-card__acciones-cerrada").hide();
+            $card.find(".cita-card__texto").text("Concreta una cita con " + usuario + " en Amaro Bar");
+            $card.find(".cita-card__mensaje").text("");
+            $card.find(".cita-card__cuerpo").stop(true, true).slideDown(250);
+        });
+
+        // Validar y confirmar cita con jquery
+        $(".cita-card__form").on("submit", function (e) {
+            e.preventDefault();
+
+            var $form = $(this);
+            var $card = $form.closest(".cita-card");
+            var usuario = $card.data("usuario");
+
+            var dia = $form.find('[data-campo="dia"] .cita-card__opcion--activa').text();
+            var turno = $form.find('[data-campo="turno"] .cita-card__opcion--activa').text();
+            var zona = $form.find('[data-campo="zona"] .cita-card__opcion--activa').text();
+            var correo = $form.find(".cita-card__input").val().trim();
+            var aceptado = $form.find('input[type="checkbox"]').is(":checked");
+            var $mensaje = $form.find(".cita-card__mensaje");
+
+            if (!dia || !turno || !zona) {
+                $mensaje.text("Selecciona un día, un turno y una zona del local antes de confirmar.");
+                return;
+            }
+
+            if (correo === "" || correo.indexOf("@") === -1 || correo.indexOf(".") === -1) {
+                $mensaje.text("Introduce una dirección de correo válida para recibir tu código de entrada.");
+                return;
+            }
+
+            if (!aceptado) {
+                $mensaje.text("Debes aceptar el Código de Conducta y Espacio Seguro.");
+                return;
+            }
+
+            $card.find(".cita-card__texto").text("Cita confirmada con " + usuario + " en Amaro Bar");
+            $mensaje.text("Cita Confirmada (" + dia + " a las " + turno + " en " + zona + "). Enseña tu código de entrada que te hemos enviado al correo para entrar en puerta y recibir vuestras dos copas de bienvenida.");
+        });
+    }
+
 
 });

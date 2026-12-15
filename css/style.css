@@ -26,7 +26,7 @@ html {
 html,
 body {
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
     font-family: var(--fuente-principal);
     background-color: var(--color-coral);
     color: var(--color-blanco);
@@ -569,6 +569,201 @@ body {
     display: block;
 }
 
+
+
+
+
+/* CITAS HTML */
+
+.menu__enlace--activo,
+.menu__contenido a.menu__enlace--activo {
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+}
+
+
+.citas {
+    width: 100%;
+    max-width: 34rem;
+    margin: 0 auto;
+    padding: 1rem 1.5rem 6rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.cita-card {
+    border: 1px solid var(--color-blanco);
+    padding: 2.2rem 2.8rem;
+    background-color: var(--color-coral);
+}
+
+.cita-card__cabecera {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+}
+
+.cita-card__foto {
+    width: 3.4rem;
+    height: 3.4rem;
+    object-fit: cover;
+    flex-shrink: 0;
+    display: block;
+}
+
+.cita-card__texto {
+    font-size: 0.85rem;
+    font-weight: var(--medium);
+    line-height: 1.4;
+    color: var(--color-blanco);
+}
+
+.cita-card__acciones-cerrada {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: center;
+}
+
+.cita-card--abierta .cita-card__acciones-cerrada {
+    display: none;
+}
+
+.cita-card__cuerpo {
+    display: none;
+    margin-top: 1.8rem;
+}
+
+.cita-card--abierta .cita-card__cuerpo {
+    display: block;
+}
+
+.cita-card__form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.3rem;
+}
+
+.cita-card__grupo {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.cita-card__etiqueta {
+    font-size: 0.8rem;
+    font-weight: var(--bold);
+    color: var(--color-blanco);
+    margin-bottom: 0.15rem;
+}
+
+.cita-card__opcion {
+    background: none;
+    border: none;
+    color: var(--color-blanco);
+    font-family: var(--fuente-principal);
+    font-size: 0.8rem;
+    font-weight: var(--regular);
+    cursor: pointer;
+    padding: 0.1rem 0.35rem;
+    transition: opacity 0.2s ease;
+}
+
+.cita-card__opcion:hover,
+.cita-card__opcion--activa {
+    text-decoration: underline;
+    text-underline-offset: 0.22rem;
+}
+
+.cita-card__grupo--correo {
+    gap: 0.45rem;
+}
+
+.cita-card__input {
+    width: 100%;
+    max-width: 15.5rem;
+    background: transparent;
+    border: 1px solid var(--color-blanco);
+    border-radius: 3px;
+    color: var(--color-blanco);
+    font-family: var(--fuente-principal);
+    font-size: 0.78rem;
+    text-align: center;
+    padding: 0.35rem 0.7rem;
+    outline: none;
+    transition: background-color 0.2s ease;
+}
+
+.cita-card__input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.cita-card__input:focus {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.cita-card__boton {
+    width: 100%;
+    max-width: 13.5rem;
+    background-color: var(--color-blanco);
+    color: var(--color-coral);
+    border: 1px solid var(--color-blanco);
+    border-radius: 3px;
+    font-family: var(--fuente-principal);
+    font-size: 0.82rem;
+    font-weight: var(--medium);
+    padding: 0.65rem 1.2rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.cita-card__boton:hover {
+    background-color: transparent;
+    color: var(--color-blanco);
+}
+
+.cita-card__check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    margin-top: -0.45rem;
+}
+
+.cita-card__check input[type="checkbox"] {
+    accent-color: var(--color-blanco);
+    cursor: pointer;
+}
+
+.cita-card__check label {
+    font-size: 0.62rem;
+    font-style: italic;
+    color: var(--color-blanco);
+    cursor: pointer;
+}
+
+.cita-card__mensaje {
+    font-size: 0.7rem;
+    line-height: 1.45;
+    color: var(--color-blanco);
+    max-width: 24rem;
+    min-height: 1rem;
+}
+
+
+
+
+
+
+
+
+
+
+
 /* ================= RESPONSIVE TABLET ================= */
 @media (max-width: 1024px) {
     .cabecera {
@@ -706,6 +901,31 @@ body {
         flex-direction: column;
         gap: 1.8rem;
     }
+
+
+    /* citas */
+    .citas {
+        padding: 1.5rem 1.25rem 4rem 1.25rem;
+        gap: 1.8rem;
+    }
+
+    .cita-card {
+        padding: 1.5rem 1.25rem;
+    }
+
+    .cita-card__cabecera {
+        gap: 1rem;
+    }
+
+    .cita-card__foto {
+        width: 2.8rem;
+        height: 2.8rem;
+    }
+
+    .cita-card__texto {
+        font-size: 0.8rem;
+    }
+
 
     
 }
