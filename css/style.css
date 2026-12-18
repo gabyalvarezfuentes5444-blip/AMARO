@@ -280,6 +280,180 @@ body {
 }
 
 
+/* =============== CUESTIONARIO =============== */
+
+.pedido {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 90vh;
+    padding: 6rem 1.5rem;
+    background-color: var(--color-negro);
+    overflow: hidden;
+}
+
+.pedido__foto {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.pedido::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-color: rgba(0, 0, 0, 0.3);
+    z-index: 1;
+}
+
+/* Recuadro con borde blanco */
+.modal {
+    display: none;  
+    position: relative;
+    z-index: 2;
+    width: 100%;
+    max-width: 62rem;
+    padding: 2.5rem 2rem 3.5rem 2rem;
+    border: 2px solid var(--color-blanco);
+    text-align: center;
+}
+
+.modal--activa {
+    display: block;
+}
+
+/* Lupa arriba a la derecha */
+.modal__lupa {
+    position: absolute;
+    top: 1.5rem;
+    right: 1.5rem;
+    background: none;
+    border: none;
+    color: var(--color-blanco);
+    font-size: 1.1rem;
+    cursor: pointer;
+}
+
+.modal__titulo {
+    font-size: 1.05rem;
+    font-weight: var(--bold);
+    margin-bottom: 0.9rem;
+}
+
+/* Lista de cócteles */
+.modal__opciones {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.55rem 1.3rem;
+    max-width: 43rem;
+    margin: 0 auto;
+}
+
+.modal__opcion {
+    background: none;
+    border: none;
+    padding: 0;
+    font-family: var(--fuente-principal);
+    font-size: 1.15rem;
+    font-weight: var(--medium);
+    color: var(--color-blanco);
+    cursor: pointer;
+    text-underline-offset: 0.25rem;
+}
+
+.modal__opcion:hover,
+.modal__opcion--activa {
+    text-decoration: underline;
+}
+
+/* Botón coral */
+.modal__boton {
+    display: inline-block;
+    width: 16rem;
+    max-width: 100%;
+    margin-top: 3rem;
+    padding: 0.9rem 0;
+    background-color: var(--color-coral);
+    border: none;
+    border-radius: 2px;
+    font-family: var(--fuente-principal);
+    font-size: 1rem;
+    font-weight: var(--medium);
+    color: var(--color-blanco);
+    cursor: pointer;
+    transition: filter 0.2s ease;
+}
+
+.modal__boton:hover {
+    filter: brightness(1.1);
+}
+
+/* ===== Modal 2: datos del cóctel ===== */
+.modal--detalle {
+    max-width: 50rem;
+    padding-top: 3.5rem;
+}
+
+.modal__imagen {
+    display: block;
+    width: 11rem;
+    height: auto;
+    margin: 0 auto 2.5rem auto;
+}
+
+.modal__nombre {
+    font-size: 1.1rem;
+    font-weight: var(--medium);
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+    margin-bottom: 2rem;
+}
+
+.modal__datos {
+    font-size: 1rem;
+    font-weight: 300;
+    line-height: 1.1;
+}
+
+.modal__datos strong {
+    font-weight: var(--medium);
+}
+
+.modal--detalle .modal__boton {
+    margin-top: 3.5rem;
+}
+
+/* ===== Modal 3: elegir con quién brindar ===== */
+.modal--genero {
+    padding: 3rem 2rem 3rem 2rem;   
+}
+
+.modal__grupo {
+    display: block;          
+    width: max-content;      
+    margin: 0 auto;           
+    text-align: left;
+}
+
+.modal--genero .modal__titulo {
+    margin-bottom: 0.6rem;
+}
+
+
+.modal__lista {
+    list-style: none;
+}
+
+.modal__lista .modal__opcion {
+    font-size: 1.1rem;
+    font-weight: var(--regular);
+    line-height: 1.1;
+}
 
 
 /* ================= FOOTER ================= */
