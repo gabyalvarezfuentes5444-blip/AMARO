@@ -19,6 +19,12 @@ $(function () {
     const API_COCTELES = 'https://www.thecocktaildb.com/api/json/v1/1/';
     const coctelesDisponibles = ['Espresso Martini', 'Non_Alcoholic', 'Mojito'];
 
+        const fotosCocteles = {
+        'Espresso Martini': 'img/espresso-martini.png',
+        'Mojito': 'img/mojito.png',
+        'Non_Alcoholic': 'img/pina-colada.png'
+    };
+
 
     let coctelElegido = '';
 
@@ -70,13 +76,15 @@ $(function () {
                         bebida['strIngredient' + i] = null;
                     }
                 }
-
+                bebida.strDrinkThumb = fotosCocteles[coctel];
                 mostrarCoctel(bebida);
             });
         } else {
 
             $.getJSON(API_COCTELES + 'search.php?s=' + encodeURIComponent(coctel), function (datos) {
-                mostrarCoctel(datos.drinks[0]);
+                const bebida = datos.drinks[0];                
+                bebida.strDrinkThumb = fotosCocteles[coctel];   
+                mostrarCoctel(bebida); 
             });
         }
     });
