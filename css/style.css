@@ -78,6 +78,7 @@ body {
     font-weight: var(--medium);
     color: var(--color-blanco);
     user-select: none;
+    
 }
 
 
@@ -106,6 +107,8 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
+     text-decoration: underline;
+
 }
 
 .menu__titulo::after {
@@ -113,6 +116,7 @@ body {
     font-size: 0.75rem;
     display: inline-block;
     transition: transform 0.25s ease;
+    
 }
 
 .menu__titulo.abierto::after {
@@ -255,6 +259,8 @@ body {
 
 .perfil__boton:hover {
     opacity: 0.85;
+    background-color:  var(--color-negro);
+    color: var(--color-blanco);
 }
 
 
