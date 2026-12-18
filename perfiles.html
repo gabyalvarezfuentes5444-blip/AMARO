@@ -52,6 +52,57 @@
             </button>
         </div>
     </header>   
+
+
+    <!-- ================= PERFILES ================= -->
+    <main class="perfiles">
+        <div class="perfiles__carrusel">
+
+            <!-- Flecha izquierda -->
+            <button type="button" class="perfiles__flecha" id="flecha-anterior" aria-label="Perfil anterior">
+                <i class="fa-solid fa-caret-left"></i>
+            </button>
+
+            <!-- Tarjeta del perfil -->
+            <article class="tarjeta">
+                <img class="tarjeta__foto" id="perfil-foto" src="img/victoria.jpg" alt="Victoria">
+
+                <div class="tarjeta__info">
+                    <p class="tarjeta__lugar" id="perfil-lugar">España, Madrid.</p>
+
+                    <h1 class="tarjeta__nombre">
+                        <span id="perfil-nombre">Victoria</span>
+                        <span class="tarjeta__edad" id="perfil-edad">25</span>
+                    </h1>
+
+                    <p class="tarjeta__texto">
+                        <span id="perfil-usuario">@victoriasanchez</span> también pide
+                        <span id="perfil-coctel">Espresso Martini</span>.
+                    </p>
+
+                    <div class="tarjeta__botones">
+                        <button type="button" class="tarjeta__descartar" id="btn-descartar" aria-label="Descartar">
+                            <i class="fa-solid fa-xmark"></i>
+                        </button>
+                        <button type="button" class="tarjeta__invitar" id="btn-invitar">Invitar a una ronda</button>
+                    </div>
+
+                    <p class="tarjeta__mensaje" id="perfil-mensaje">
+                        ¡Brindis! También te ha invitado a un cóctel.<br>
+                        Ya podéis reservar una mesa en Amaro Bar.
+                    </p>
+                </div>
+            </article>
+
+            <!-- Flecha derecha -->
+            <button type="button" class="perfiles__flecha" id="flecha-siguiente" aria-label="Perfil siguiente">
+                <i class="fa-solid fa-caret-right"></i>
+            </button>
+
+        </div>
+    </main>
+
+
     
         <!-- ================= FOOTER ================= -->
     <footer class="pie">
