@@ -37,6 +37,8 @@ $(document).ready(function () {
     var actual = 0;
 
     if (total > 0) {
+        slides.hide().eq(0).show();
+
         function mostrar(indiceSlide) {
             slides.eq(actual).stop(true, true).fadeOut(400);
             actual = indiceSlide;
@@ -44,32 +46,30 @@ $(document).ready(function () {
         }
 
         function siguiente() {
-            var n = actual + 1;
-            if (n === total) {
-                n = 0;
-            }
+            var n = (actual + 1) % total;
             mostrar(n);
         }
 
         function anterior() {
-            var n = actual - 1;
-            if (n < 0) {
-                n = total - 1;
-            }
+            var n = (actual - 1 + total) % total;
             mostrar(n);
         }
 
-        var automatico = setInterval(siguiente, 3000);
-        var espera;
+        var automatico = null;
+        var espera = null;
+
+        function iniciarAutomatico() {
+            clearInterval(automatico);
+            automatico = setInterval(siguiente, 3500);
+        }
 
         function pausar() {
             clearInterval(automatico);
             clearTimeout(espera);
-
-            espera = setTimeout(function () {
-                automatico = setInterval(siguiente, 3000);
-            }, 5000);
+            espera = setTimeout(iniciarAutomatico, 5000);
         }
+
+        iniciarAutomatico();
 
         botonNext.on("click", function () {
             siguiente();

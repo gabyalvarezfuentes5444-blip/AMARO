@@ -87,24 +87,56 @@ $(function () {
 
 
 
-    // 5. BOTONES
+    // 5. BOTONES CON ANIMACIÓN DE DESLIZADO
+    let animando = false;
+    const $tarjeta = $('.tarjeta');
 
+    function cambiarPerfilConAnimacion(direccion) {
+        if (perfiles.length === 0 || animando) return;
+        animando = true;
+
+        const claseSalida = direccion === 'siguiente' ? 'tarjeta--izq' : 'tarjeta--der';
+        const claseEntrada = direccion === 'siguiente' ? 'tarjeta--der' : 'tarjeta--izq';
+
+        // 1. Sale la tarjeta actual deslizando
+        $tarjeta.addClass(claseSalida);
+
+        setTimeout(function () {
+            // 2. Cambia los datos mientras está oculta
+            if (direccion === 'siguiente') {
+                actual = (actual + 1) % perfiles.length;
+            } else {
+                actual = (actual - 1 + perfiles.length) % perfiles.length;
+            }
+            mostrarPerfil();
+
+            // 3. La coloca en el lado contrario sin transición y la desliza al centro
+            $tarjeta
+                .addClass('tarjeta--sin-transicion')
+                .removeClass(claseSalida)
+                .addClass(claseEntrada);
+
+            // Fuerza al navegador a aplicar la posición inicial antes de animar
+            void $tarjeta[0].offsetWidth;
+
+            $tarjeta.removeClass('tarjeta--sin-transicion ' + claseEntrada);
+
+            setTimeout(function () {
+                animando = false;
+            }, 320);
+        }, 260);
+    }
 
     $('#flecha-siguiente, #btn-descartar').on('click', function () {
-        if (perfiles.length === 0) return;
-        actual = (actual + 1) % perfiles.length;     
-        mostrarPerfil();
+        cambiarPerfilConAnimacion('siguiente');
     });
 
-  
     $('#flecha-anterior').on('click', function () {
-        if (perfiles.length === 0) return;
-        actual = (actual - 1 + perfiles.length) % perfiles.length;  
-        mostrarPerfil();
+        cambiarPerfilConAnimacion('anterior');
     });
 
     $('#btn-invitar').on('click', function () {
-        $('#perfil-mensaje').fadeIn(300);
+        $('#perfil-mensaje').stop(true, true).fadeIn(300);
     });
 
 });
