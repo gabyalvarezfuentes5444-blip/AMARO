@@ -1,7 +1,9 @@
+/* ================= VARIABLES Y BASE ================= */
 :root {
     --color-coral: #FF4C46;
     --color-blanco: #FFFFFF;
     --color-negro: #000000;
+    --color-linea: rgba(255, 255, 255, 0.55);
 
     --fuente-principal: "Inter", sans-serif;
     --regular: 400;
@@ -17,10 +19,14 @@
     padding: 0;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
 html,
 body {
     max-width: 100%;
-    overflow-x: hidden;
+    overflow-x: clip;
     font-family: var(--fuente-principal);
     background-color: var(--color-negro);
     color: var(--color-blanco);
@@ -38,6 +44,19 @@ body {
     flex: 1;
     background-color: var(--color-coral);
 }
+
+.sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
 /* ================= CABECERA Y MENÚ ================= */
 
 /* CABECERA Y MENÚ  */
@@ -55,18 +74,18 @@ body {
     z-index: 100;
     
     
+    align-items: start;
+    min-height: 14rem;
+    padding: 3.5rem 5rem 2rem 5rem;
+    background-color: var(--color-coral);
+    z-index: 1000;
 }
-
 
 .cabecera__marca {
     display: flex;
     align-items: center;
     gap: 0.75rem;
     justify-self: start;
-}
-
-.cabecera__logo {
-    display: inline-block;
 }
 
 .cabecera__logo img {
@@ -89,7 +108,6 @@ body {
     user-select: none;
     
 }
-
 
 .menu {
     display: flex;
@@ -129,11 +147,11 @@ body {
     content: "▾";
     font-size: 0.75rem;
     display: inline-block;
+    text-decoration: none;
     transition: transform 0.25s ease;
     text-decoration: none;
     
 }
-
 
 
 
@@ -144,6 +162,9 @@ body {
     left: 0;
     min-width: 8.5rem;
     z-index: 200;
+    background-color: var(--color-coral);
+    padding: 0.4rem 0.6rem 0.6rem 0;
+    z-index: 1001;
 }
 
 .menu__contenido a {
@@ -182,7 +203,8 @@ body {
 
 .menu__enlace:hover,
 .menu__contenido a:hover,
-.menu__titulo:hover .menu__texto {
+.menu__titulo:hover .menu__texto
+.menu__titulo:hover span {
     text-decoration: underline;
     text-underline-offset: 0.25rem;
 }
@@ -363,6 +385,151 @@ body {
     text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
 }
 
+/* ================= 1. CARRUSEL HERO ================= */
+.carrusel {
+    width: 100%;
+    position: relative;
+}
+
+.carrusel__contenedor {
+    position: relative;
+    width: 100%;
+    height: 38rem;
+    overflow: hidden;
+    background-color: var(--color-negro);
+}
+
+.slide {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: none;
+}
+
+.slide:first-child {
+    display: block;
+}
+
+.carrusel__contenedor::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.12);
+    z-index: 2;
+    pointer-events: none;
+}
+
+.carrusel__marca {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 5;
+    pointer-events: none;
+}
+
+.carrusel__marca img {
+    width: 18rem;
+    max-width: 65vw;
+    height: auto;
+    display: block;
+}
+
+.carrusel__btn {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    z-index: 10;
+    background: none;
+    border: none;
+    color: var(--color-blanco);
+    font-size: 2.2rem;
+    cursor: pointer;
+    padding: 0.5rem 1rem;
+    transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.carrusel__btn:hover {
+    opacity: 0.75;
+    transform: translateY(-50%) scale(1.1);
+}
+
+.carrusel__btn--prev {
+    left: 2.5rem;
+}
+
+.carrusel__btn--next {
+    right: 2.5rem;
+}
+
+/* ================= ACORDEONES ================= */
+.acordeon-seccion {
+    width: 100%;
+    background-color: var(--color-coral);
+}
+
+.acordeon__item {
+    border-bottom: 1px solid var(--color-linea);
+}
+
+.acordeon__titulo {
+    width: 100%;
+    background: none;
+    border: none;
+    color: var(--color-blanco);
+    font-family: var(--fuente-principal);
+    font-size: 0.85rem;
+    font-weight: var(--bold);
+    letter-spacing: 0.03em;
+    text-transform: uppercase;
+    padding: 1.6rem 5rem 0.6rem 5rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    text-align: left;
+}
+
+.acordeon__titulo:not(.abierto) {
+    padding-bottom: 1.6rem;
+}
+
+.acordeon__icono {
+    font-size: 0.75rem;
+    transition: transform 0.25s ease;
+}
+
+.acordeon__titulo.abierto .acordeon__icono {
+    transform: rotate(180deg);
+}
+
+.acordeon__contenido {
+    display: none;
+    padding: 0 5rem 1.6rem 5rem;
+}
+
+.acordeon__contenido--activo {
+    display: block;
+}
+
+.acordeon__contenido p {
+    font-size: 0.8rem;
+    font-weight: var(--regular);
+    line-height: 1.5;
+    color: var(--color-blanco);
+}
+
+
+/* Acordeón con mapa */
+.acordeon__contenido--mapa {
+    padding: 0;
+}
+
+.acordeon__contenido--mapa p {
+    padding: 0 5rem 1.4rem 5rem;
+}
 
 /* =============== CUESTIONARIO =============== */
 
@@ -537,8 +704,136 @@ body {
     font-size: 1.1rem;
     font-weight: var(--regular);
     line-height: 1.1;
+
+}
+/* ================= 3. MAPA ================= */
+.mapa-seccion {
+    width: 100%;
+    position: relative;
+    z-index: 1;
 }
 
+.mapa-bar {
+    width: 100%;
+    height: 22rem;
+}
+
+.leaflet-popup-content-wrapper {
+    border-radius: 4px;
+    font-family: var(--fuente-principal);
+    font-size: 0.8rem;
+    color: var(--color-negro);
+}
+
+/* ================= 5. NEWSLETTER ================= */
+.newsletter {
+    padding: 4.5rem 1.5rem 5.5rem 1.5rem;
+    background-color: var(--color-coral);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.newsletter__titulo {
+    font-size: 0.9rem;
+    font-weight: var(--bold);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    text-align: center;
+}
+
+.newsletter__form {
+    width: 100%;
+    max-width: 24rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.newsletter__campo {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+}
+
+.newsletter__campo label {
+    font-size: 0.78rem;
+    font-weight: var(--medium);
+    color: var(--color-blanco);
+}
+
+.newsletter__campo input,
+.newsletter__campo textarea {
+    width: 100%;
+    background: transparent;
+    border: 1px solid var(--color-blanco);
+    color: var(--color-blanco);
+    font-family: var(--fuente-principal);
+    font-size: 0.82rem;
+    padding: 0.55rem 0.75rem;
+    outline: none;
+    transition: background-color 0.2s ease;
+}
+
+.newsletter__campo textarea {
+    resize: vertical;
+    min-height: 6.5rem;
+}
+
+.newsletter__campo input:focus,
+.newsletter__campo textarea:focus {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.newsletter__check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    margin-top: 0.2rem;
+}
+
+.newsletter__check input[type="checkbox"] {
+    accent-color: var(--color-blanco);
+    cursor: pointer;
+}
+
+.newsletter__check label {
+    font-size: 0.68rem;
+    font-weight: var(--regular);
+    color: var(--color-blanco);
+    cursor: pointer;
+}
+
+.newsletter__aviso {
+    font-size: 0.75rem;
+    font-weight: var(--medium);
+    text-align: center;
+    min-height: 1.1rem;
+    color: var(--color-blanco);
+}
+
+.newsletter__boton {
+    width: 100%;
+    background-color: var(--color-blanco);
+    color: var(--color-coral);
+    border: 1px solid var(--color-blanco);
+    font-family: var(--fuente-principal);
+    font-size: 0.82rem;
+    font-weight: var(--medium);
+    padding: 0.85rem 1.5rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.newsletter__boton:hover {
+    background-color: transparent;
+    color: var(--color-blanco);
+}
 
 /* ================= FOOTER ================= */
 .pie {
@@ -768,12 +1063,225 @@ body {
 
 
 
-/* ================= RESPONSIVE: TABLET (<= 1024px) ================= */
+
+/* CITAS HTML */
+
+.menu__enlace--activo,
+.menu__contenido a.menu__enlace--activo {
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
+}
+
+
+.citas {
+    width: 100%;
+    max-width: 34rem;
+    margin: 0 auto;
+    padding: 1rem 1.5rem 6rem 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.cita-card {
+    border: 1px solid var(--color-blanco);
+    padding: 2.2rem 2.8rem;
+    background-color: var(--color-coral);
+}
+
+.cita-card__cabecera {
+    display: flex;
+    align-items: center;
+    gap: 1.4rem;
+}
+
+.cita-card__foto {
+    width: 3.4rem;
+    height: 3.4rem;
+    object-fit: cover;
+    flex-shrink: 0;
+    display: block;
+}
+
+.cita-card__texto {
+    font-size: 0.85rem;
+    font-weight: var(--medium);
+    line-height: 1.4;
+    color: var(--color-blanco);
+}
+
+.cita-card__acciones-cerrada {
+    margin-top: 1.5rem;
+    display: flex;
+    justify-content: center;
+}
+
+.cita-card--abierta .cita-card__acciones-cerrada {
+    display: none;
+}
+
+.cita-card__cuerpo {
+    display: none;
+    margin-top: 1.8rem;
+}
+
+.cita-card--abierta .cita-card__cuerpo {
+    display: block;
+}
+
+.cita-card__form {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 1.3rem;
+}
+
+.cita-card__grupo {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.cita-card__etiqueta {
+    font-size: 0.8rem;
+    font-weight: var(--bold);
+    color: var(--color-blanco);
+    margin-bottom: 0.15rem;
+}
+
+.cita-card__opcion {
+    background: none;
+    border: none;
+    color: var(--color-blanco);
+    font-family: var(--fuente-principal);
+    font-size: 0.8rem;
+    font-weight: var(--regular);
+    cursor: pointer;
+    padding: 0.1rem 0.35rem;
+    transition: opacity 0.2s ease;
+}
+
+.cita-card__opcion:hover,
+.cita-card__opcion--activa {
+    text-decoration: underline;
+    text-underline-offset: 0.22rem;
+}
+
+.cita-card__grupo--correo {
+    gap: 0.45rem;
+}
+
+.cita-card__input {
+    width: 100%;
+    max-width: 15.5rem;
+    background: transparent;
+    border: 1px solid var(--color-blanco);
+    border-radius: 3px;
+    color: var(--color-blanco);
+    font-family: var(--fuente-principal);
+    font-size: 0.78rem;
+    text-align: center;
+    padding: 0.35rem 0.7rem;
+    outline: none;
+    transition: background-color 0.2s ease;
+}
+
+.cita-card__input::placeholder {
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.cita-card__input:focus {
+    background-color: rgba(255, 255, 255, 0.12);
+}
+
+.cita-card__boton {
+    width: 100%;
+    max-width: 13.5rem;
+    background-color: var(--color-blanco);
+    color: var(--color-coral);
+    border: 1px solid var(--color-blanco);
+    border-radius: 3px;
+    font-family: var(--fuente-principal);
+    font-size: 0.82rem;
+    font-weight: var(--medium);
+    padding: 0.65rem 1.2rem;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.cita-card__boton:hover {
+    background-color: transparent;
+    color: var(--color-blanco);
+}
+
+.cita-card__check {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.45rem;
+    margin-top: -0.45rem;
+}
+
+.cita-card__check input[type="checkbox"] {
+    accent-color: var(--color-blanco);
+    cursor: pointer;
+}
+
+.cita-card__check label {
+    font-size: 0.62rem;
+    font-style: italic;
+    color: var(--color-blanco);
+    cursor: pointer;
+}
+
+.cita-card__mensaje {
+    font-size: 0.7rem;
+    line-height: 1.45;
+    color: var(--color-blanco);
+    max-width: 24rem;
+    min-height: 1rem;
+}
+
+
+
+
+
+
+
+
+
+
+
+/* ================= RESPONSIVE TABLET ================= */
 @media (max-width: 1024px) {
 
     .cabecera {
         min-height: 10rem;
         padding: 2.75rem 2.5rem 1.5rem 2.5rem;
+        padding: 2.5rem 2.5rem 2rem 2.5rem;
+    }
+
+    .carrusel__contenedor {
+        height: 28rem;
+    }
+
+    .carrusel__btn--prev {
+        left: 1.2rem;
+    }
+
+    .carrusel__btn--next {
+        right: 1.2rem;
+    }
+
+    .acordeon__titulo {
+        padding: 1.4rem 2.5rem 0.6rem 2.5rem;
+    }
+
+    .acordeon__contenido {
+        padding: 0 2.5rem 1.4rem 2.5rem;
     }
 
 
@@ -810,22 +1318,43 @@ body {
 
 
     .pie {
+        grid-template-columns: 1fr;
         padding: 3rem 2.5rem 2rem 2.5rem;
+        gap: 2.5rem;
     }
 
     .pie__columnas {
+        flex-wrap: wrap;
         gap: 2.5rem;
     }
+
+    .pie__centro {
+        padding-top: 0;
+        justify-self: center;
+        align-self: center;
+    }
+
+    .pie__logo {
+        justify-self: center;
+    }
+
+    .acordeon__contenido--mapa p {
+    padding: 0 2.5rem 1.4rem 2.5rem;
+}
 }
 
-/* ================= RESPONSIVE: MÓVIL (<= 768px) ================= */
-@media (max-width: 768px) {
+/* ================= RESPONSIVE MÓVIL ================= */
+@media (max-width: 768px) {}
+
     .cabecera {
         grid-template-columns: auto auto;
+        align-items: center;
         justify-content: space-between;
         align-items: start;          
         min-height: 9rem;            
         padding: 2rem 1.75rem;      
+        min-height: auto;
+        padding: 1.25rem 1.5rem;
     }
 
     .menu-btn {
@@ -884,6 +1413,48 @@ body {
         font-size: 0.8rem;
         line-height: 1.5;
     }
+    .carrusel__contenedor {
+        height: 20rem;
+    }
+
+    .carrusel__marca img {
+        width: 12rem;
+    }
+
+    .carrusel__btn {
+        font-size: 1.6rem;
+        padding: 0.4rem;
+    }
+
+    .carrusel__btn--prev {
+        left: 0.6rem;
+    }
+
+    .carrusel__btn--next {
+        right: 0.6rem;
+    }
+
+    .acordeon__titulo {
+        padding: 1.2rem 1.5rem 0.5rem 1.5rem;
+        font-size: 0.8rem;
+    }
+
+    .acordeon__titulo:not(.abierto) {
+        padding-bottom: 1.2rem;
+    }
+
+    .acordeon__contenido {
+        padding: 0 1.5rem 1.2rem 1.5rem;
+    }
+
+    .mapa-bar {
+        height: 17rem;
+    }
+
+    .newsletter {
+        padding: 3.5rem 1.5rem 4rem 1.5rem;
+    }
+
     .pie {
         padding: 2.5rem 1.5rem 2rem 1.5rem;
     }
@@ -905,10 +1476,19 @@ body {
         justify-items: center;
         text-align: center;
         gap: 1.5rem;
+        flex-direction: column;
+        gap: 1.8rem;
     }
 
-    .pie__vacio {
-        display: none;
+
+    /* citas */
+    .citas {
+        padding: 1.5rem 1.25rem 4rem 1.25rem;
+        gap: 1.8rem;
+    }
+
+    .cita-card {
+        padding: 1.5rem 1.25rem;
     }
 
     .pie__logo {
@@ -947,5 +1527,16 @@ body {
     .tarjeta__mensaje {
         margin-top: 1.25rem;
         font-size: 0.75rem;
+    .cita-card__cabecera {
+        gap: 1rem;
+    }
+
+    .cita-card__foto {
+        width: 2.8rem;
+        height: 2.8rem;
+    }
+
+    .cita-card__texto {
+        font-size: 0.8rem;
     }
 }

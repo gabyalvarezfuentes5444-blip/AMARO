@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Modificar citas — Amaro</title>
+
+    <!-- Tipografia Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,700;1,400&display=swap" rel="stylesheet">
+
+    <!-- Iconos -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Librerías -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ================= CABECERA Y MENU ================= -->
+    <header class="cabecera">
+        <div class="cabecera__marca">
+            <a href="index.html" class="cabecera__logo" aria-label="Inicio Amaro">
+                <img src="img/LOGO.png" alt="Logo Amaro">
+            </a>
+            <span class="cabecera__edad" aria-label="Solo mayores de 18 años">+18</span>
+        </div>
+
+        <nav class="menu" aria-label="Navegación principal">
+            <div class="menu__item">
+                <button type="button" class="menu__titulo" aria-expanded="false">
+                    <span>Perfil</span>
+                </button>
+                <div class="menu__contenido">
+                    <a href="#">Mi Feed</a>
+                    <a href="#">Matches</a>
+                    <a href="citas.html" class="menu__enlace--activo">Modificar citas</a>
+                    <a href="#">Buscar matches</a>
+                </div>
+            </div>
+
+            <a href="bar.html" class="menu__enlace">Amaro Bar</a>
+        </nav>
+
+        <div class="cabecera__acciones">
+            <button type="button" class="cabecera__buscar" aria-label="Buscar">
+                <i class="fa-solid fa-magnifying-glass"></i>
+            </button>
+
+            <button type="button" class="menu-btn" aria-label="Abrir menú">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- ================= CITAS ================= -->
+    <main class="principal">
+        <section class="citas" aria-label="Gestión y modificación de citas en Amaro Bar">
+            <h1 class="sr-only">Modificar citas en Amaro Bar</h1>
+
+            <!-- CITA 1  -->
+            <article class="cita-card cita-card--abierta" data-usuario="@victoriasanchez">
+                <div class="cita-card__cabecera">
+                    <img src="img/chica 1.png" alt="Foto de perfil de match 1" class="cita-card__foto">
+                    <h2 class="cita-card__texto">Concreta una cita con @victoriasanchez en Amaro Bar</h2>
+                </div>
+
+                <div class="cita-card__acciones-cerrada">
+                    <button type="button" class="cita-card__boton cita-card__btn-modificar">Modificar cita</button>
+                </div>
+
+                <div class="cita-card__cuerpo">
+                    <form class="cita-card__form" novalidate>
+                        <div class="cita-card__grupo" data-campo="dia">
+                            <p class="cita-card__etiqueta">Día</p>
+                            <button type="button" class="cita-card__opcion" aria-pressed="false">18/12</button>
+                            <button type="button" class="cita-card__opcion" aria-pressed="false">19/12</button>
+                            <button type="button" class="cita-card__opcion" aria-pressed="false">20/12</button>
+                        </div>
+
+                        <div class="cita-card__grupo" data-campo="turno">
+                            <p class="cita-card__etiqueta">Turno</p>
+                            <button type="button" class="cita-card__opcion" aria-pressed="false">19:30</button>
+                            <button type="button" class="cita-card__opcion" aria-pressed="false">21:00</button>
+                            <button type="button" class="cita-card__opcion" aria-pressed="false">22:30</button>
+                        </div>
+
+                        <div class="cita-card__grupo" data-campo="zona">
+                            <p class="cita-card__etiqueta">Zona del local</p>
+                            <button type="button" class="cita-card__opcion" aria-pressed="false">Barra</button>
+                            <button type="button" class="cita-card__opcion" aria-pressed="false">Salón lounge</button>
+                            <button type="button" class="cita-card__opcion" aria-pressed="false">Terraza exterior</button>
+                        </div>
+
+                        <div class="cita-card__grupo cita-card__grupo--correo">
+                            <label for="correo-1" class="cita-card__etiqueta">Correo</label>
+                            <input type="email" id="correo-1" name="correo" class="cita-card__input" placeholder="tu@correo.com" required>
+                        </div>
+
+                        <button type="submit" class="cita-card__boton">Confirmar cita</button>
+
+                        <div class="cita-card__check">
+                            <input type="checkbox" id="codigo-1" name="aceptar-codigo" required>
+                            <label for="codigo-1">Acepto el Código de Conducta y Espacio Seguro</label>
+                        </div>
+
+                        <p class="cita-card__mensaje" aria-live="polite"></p>
+                    </form>
+                </div>
+            </article>
+
+            <!-- CITA 2  -->
+            <article class="cita-card" data-usuario="@luciarodriguez">
+                <div class="cita-card__cabecera">
+                    <img src="img/chica 2.png" alt="Foto de perfil de match 2" class="cita-card__foto">
+                    <h2 class="cita-card__texto">Cita confirmada con @luciarodriguez en Amaro Bar</h2>
+                </div>
+
+                <div class="cita-card__acciones-cerrada">
+                    <button type="button" class="cita-card__boton cita-card__btn-modificar">Modificar cita</button>
+                </div>
+
+                <div class="cita-card__cuerpo">
+                    <form class="cita-card__form" novalidate>
+                        <div class="cita-card__grupo" data-campo="dia">
+                            <p class="cita-card__etiqueta">Día</p>
+                            <button type="button" class="cita-card__opcion" aria-pressed="false">18/12</button>
+                            <button type="button" class="cita-card__opcion" aria-pressed="false">19/12</button>
+                            <button type="button" class="cita-card__opcion" aria-pressed="false">20/12</button>
+                        </div>
+
+                        <div class="cita-card__grupo" data-campo="turno">
+                            <p class="cita-card__etiqueta">Turno</p>
+                            <button type="button" class="cita-card__opcion" aria-pressed="false">19:30</button>
+                            <button type="button" class="cita-card__opcion" aria-pressed="false">21:00</button>
+                            <button type="button" class="cita-card__opcion" aria-pressed="false">22:30</button>
+                        </div>
+
+                        <div class="cita-card__grupo" data-campo="zona">
+                            <p class="cita-card__etiqueta">Zona del local</p>
+                            <button type="button" class="cita-card__opcion" aria-pressed="false">Barra</button>
+                            <button type="button" class="cita-card__opcion" aria-pressed="false">Salón lounge</button>
+                            <button type="button" class="cita-card__opcion" aria-pressed="false">Terraza exterior</button>
+                        </div>
+
+                        <div class="cita-card__grupo cita-card__grupo--correo">
+                            <label for="correo-2" class="cita-card__etiqueta">Correo</label>
+                            <input type="email" id="correo-2" name="correo" class="cita-card__input" placeholder="tu@correo.com" required>
+                        </div>
+
+                        <button type="submit" class="cita-card__boton">Confirmar cita</button>
+
+                        <div class="cita-card__check">
+                            <input type="checkbox" id="codigo-2" name="aceptar-codigo" required>
+                            <label for="codigo-2">Acepto el Código de Conducta y Espacio Seguro</label>
+                        </div>
+
+                        <p class="cita-card__mensaje" aria-live="polite"></p>
+                    </form>
+                </div>
+            </article>
+
+            <!-- CITA 3  -->
+            <article class="cita-card" data-usuario="@juliaromero">
+                <div class="cita-card__cabecera">
+                    <img src="img/chica 3.png" alt="Foto de perfil de match 3" class="cita-card__foto">
+                    <h2 class="cita-card__texto">Cita confirmada con @juliaromero en Amaro Bar</h2>
+                </div>
+
+                <div class="cita-card__acciones-cerrada">
+                    <button type="button" class="cita-card__boton cita-card__btn-modificar">Modificar cita</button>
+                </div>
+
+                <div class="cita-card__cuerpo">
+                    <form class="cita-card__form" novalidate>
+                        <div class="cita-card__grupo" data-campo="dia">
+                            <p class="cita-card__etiqueta">Día</p>
+                            <button type="button" class="cita-card__opcion" aria-pressed="false">18/12</button>
+                            <button type="button" class="cita-card__opcion" aria-pressed="false">19/12</button>
+                            <button type="button" class="cita-card__opcion" aria-pressed="false">20/12</button>
+                        </div>
+
+                        <div class="cita-card__grupo" data-campo="turno">
+                            <p class="cita-card__etiqueta">Turno</p>
+                            <button type="button" class="cita-card__opcion" aria-pressed="false">19:30</button>
+                            <button type="button" class="cita-card__opcion" aria-pressed="false">21:00</button>
+                            <button type="button" class="cita-card__opcion" aria-pressed="false">22:30</button>
+                        </div>
+
+                        <div class="cita-card__grupo" data-campo="zona">
+                            <p class="cita-card__etiqueta">Zona del local</p>
+                            <button type="button" class="cita-card__opcion" aria-pressed="false">Barra</button>
+                            <button type="button" class="cita-card__opcion" aria-pressed="false">Salón lounge</button>
+                            <button type="button" class="cita-card__opcion" aria-pressed="false">Terraza exterior</button>
+                        </div>
+
+                        <div class="cita-card__grupo cita-card__grupo--correo">
+                            <label for="correo-3" class="cita-card__etiqueta">Correo</label>
+                            <input type="email" id="correo-3" name="correo" class="cita-card__input" placeholder="tu@correo.com" required>
+                        </div>
+
+                        <button type="submit" class="cita-card__boton">Confirmar cita</button>
+
+                        <div class="cita-card__check">
+                            <input type="checkbox" id="codigo-3" name="aceptar-codigo" required>
+                            <label for="codigo-3">Acepto el Código de Conducta y Espacio Seguro</label>
+                        </div>
+
+                        <p class="cita-card__mensaje" aria-live="polite"></p>
+                    </form>
+                </div>
+            </article>
+        </section>
+    </main>
+
+   <!-- ================= FOOTER ================= -->
+    <footer class="pie">
+        <div class="pie__columnas">
+            <!-- Columna 1 -->
+            <div class="pie__bloque">
+                <h2 class="pie__titulo">Nuestra empresa</h2>
+                <ul class="pie__lista">
+                    <li>Términos y condiciones</li>
+                    <li>Política de Privacidad</li>
+                    <li><a href="#newsletter">Contacte con nosotros</a></li>
+                    <li><a href="#mapa">Mapa del sitio</a></li>
+                </ul>
+            </div>
+
+            <!-- Columna 2 -->
+            <div class="pie__bloque">
+                <h2 class="pie__titulo">Su cuenta</h2>
+                <ul class="pie__lista">
+                    <li><a href="#">Iniciar sesión</a></li>
+                    <li><a href="#">Crear una cuenta</a></li>
+                </ul>
+            </div>
+
+            <!-- Columna 3 -->
+            <div class="pie__bloque">
+                <h2 class="pie__titulo">Información del bar</h2>
+                <ul class="pie__lista">
+                    <li>Amaro</li>
+                    <li>España</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="pie__inferior">
+            <div class="pie__vacio" aria-hidden="true"></div>
+
+            <div class="pie__centro">      
+                <div class="pie__redes" aria-label="Redes sociales">
+                    <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+                    <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                    <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+                    <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+                    <i class="fa-brands fa-spotify" aria-hidden="true"></i>
+                </div>
+                <p class="pie__copy">© 2026 - Amaro</p>
+            </div>      
+
+            <div class="pie__logo">
+                <img src="img/LOGO.png" alt="Amaro">
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js"></script>
+    <script src="js/script.js"></script>
+</body>
+</html>
