@@ -545,6 +545,143 @@ body {
 }
 
 
+/* =============== PERFILES =============== */
+
+
+.perfiles {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 3rem 1.5rem 7rem 1.5rem;
+    background-color: var(--color-coral);
+}
+
+
+.perfiles__carrusel {
+    display: flex;
+    align-items: center;
+    gap: 2.5rem;
+    max-width: 100%;              
+}
+
+.perfiles__flecha {
+    background: none;
+    border: none;
+    color: var(--color-blanco);
+    font-size: 3rem;
+    line-height: 1;
+    cursor: pointer;
+    transition: opacity 0.2s ease;
+}
+
+.perfiles__flecha:hover {
+    opacity: 0.75;
+}
+
+/* ===== Tarjeta ===== */
+.tarjeta {
+    position: relative;
+    width: 32rem;
+    max-width: 100%;
+    min-width: 0;                  
+    aspect-ratio: 312 / 375;         
+    overflow: hidden;
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.3);
+}
+
+.tarjeta__foto {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+.tarjeta::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to bottom, rgba(0, 0, 0, 0) 40%, rgba(0, 0, 0, 0.55) 100%);
+    z-index: 1;
+}
+
+.tarjeta__info {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 2;
+    padding: 0 3rem 2.5rem 3rem;
+}
+
+.tarjeta__lugar {
+    font-size: 0.95rem;
+    margin-bottom: 0.2rem;
+}
+
+.tarjeta__nombre {
+    font-size: 2.1rem;
+    font-weight: var(--bold);
+    line-height: 1.1;
+    margin-bottom: 1.4rem;
+}
+
+.tarjeta__edad {
+    font-weight: var(--regular);
+    opacity: 0.6;
+}
+
+.tarjeta__texto {
+    font-size: 0.95rem;
+    margin-bottom: 1.4rem;
+}
+
+
+.tarjeta__botones {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.75rem;
+}
+
+.tarjeta__descartar,
+.tarjeta__invitar {
+    height: 2.75rem;
+    border: none;
+    border-radius: 2px;
+    color: var(--color-blanco);
+    font-family: var(--fuente-principal);
+    cursor: pointer;
+    transition: filter 0.2s ease;
+}
+
+.tarjeta__descartar {
+    background-color: var(--color-negro);
+    font-size: 1.3rem;
+}
+
+.tarjeta__invitar {
+    background-color: var(--color-coral);
+    font-size: 0.9rem;
+    font-weight: var(--medium);
+}
+
+.tarjeta__descartar:hover,
+.tarjeta__invitar:hover {
+    filter: brightness(1.15);
+}
+
+.tarjeta__mensaje {
+    display: none; 
+    margin-top: 1.75rem;
+    text-align: center;
+    font-size: 0.85rem;
+    font-weight: var(--bold);
+    line-height: 1.2;
+}
+
+
+
 
 
 /* ================= RESPONSIVE: TABLET (<= 1024px) ================= */
@@ -693,5 +830,38 @@ body {
     .pie__logo {
         justify-self: center;
         order: -1; 
+    }
+
+    /* PERFIL */
+
+    .perfiles {
+        padding: 2rem 0.75rem 4rem 0.75rem;
+    }
+
+    .perfiles__carrusel {
+        gap: 0.5rem;
+    }
+
+    .perfiles__flecha {
+        font-size: 2rem;
+    }
+
+    .tarjeta__info {
+        padding: 0 1.25rem 1.5rem 1.25rem;
+    }
+
+    .tarjeta__nombre {
+        font-size: 1.7rem;
+        margin-bottom: 1rem;
+    }
+
+    .tarjeta__texto {
+        font-size: 0.85rem;
+        margin-bottom: 1rem;
+    }
+
+    .tarjeta__mensaje {
+        margin-top: 1.25rem;
+        font-size: 0.75rem;
     }
 }
