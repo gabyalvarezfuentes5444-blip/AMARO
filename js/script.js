@@ -1,5 +1,11 @@
 $(document).ready(function () {
 
+
+    // ================= 0. CONTADOR DE MATCHES =================
+    var matchesGuardados = JSON.parse(localStorage.getItem("amaroMatches")) || [];
+    $("#contador-matches").text(matchesGuardados.length);
+
+
     // ================= 1. MENÚ DESPLEGABLE Y HAMBURGUESA =================
     $(".menu__titulo").on("click", function (e) {
         e.stopPropagation();
@@ -18,13 +24,13 @@ $(document).ready(function () {
     });
 
     $(".menu-btn").on("click", function () {
-        $(".menu").stop(true, true).slideToggle(200);
+        $(".menu").toggleClass("abierto");
         $(this).find("i").toggleClass("fa-bars fa-xmark");
     });
 
     $(window).on("resize", function () {
         if ($(window).width() > 768) {
-            $(".menu").removeAttr("style");
+            $(".menu").removeClass("abierto").removeAttr("style");
             $(".menu-btn i").removeClass("fa-xmark").addClass("fa-bars");
         }
     });
