@@ -121,7 +121,7 @@ $(function () {
 
         const genero = $opcion.data('genero');
 
-        window.location.href = 'matches.html?coctel=' + encodeURIComponent(coctelElegido)
+        window.location.href = 'perfiles.html?coctel=' + encodeURIComponent(coctelElegido)
                              + '&genero=' + genero;
     });
 
