@@ -22,18 +22,21 @@ body {
     max-width: 100%;
     overflow-x: hidden;
     font-family: var(--fuente-principal);
-    background-color: var(--color-coral);
+    background-color: var(--color-negro);
     color: var(--color-blanco);
+    
 }
 
 body {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
+    
 }
 
 .principal {
     flex: 1;
+    background-color: var(--color-coral);
 }
 
 /* CABECERA Y MENÚ  */
@@ -46,6 +49,8 @@ body {
     padding: 4rem 5rem 2rem 5rem;
     background-color: var(--color-coral);
     z-index: 100;
+    
+    
 }
 
 
@@ -107,8 +112,12 @@ body {
     display: inline-flex;
     align-items: center;
     gap: 0.35rem;
-     text-decoration: underline;
+   
 
+}
+.menu__titulo .menu__texto {
+    text-decoration: underline;
+    text-underline-offset: 0.25rem;
 }
 
 .menu__titulo::after {
@@ -116,12 +125,11 @@ body {
     font-size: 0.75rem;
     display: inline-block;
     transition: transform 0.25s ease;
+    text-decoration: none;
     
 }
 
-.menu__titulo.abierto::after {
-    transform: rotate(180deg);
-}
+
 
 
 .menu__contenido {
@@ -159,7 +167,7 @@ body {
 
 .menu__enlace:hover,
 .menu__contenido a:hover,
-.menu__titulo:hover {
+.menu__titulo:hover .menu__texto {
     text-decoration: underline;
     text-underline-offset: 0.25rem;
 }
