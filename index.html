@@ -32,11 +32,11 @@
                 <button type="button" class="menu__titulo" aria-expanded="false">
                     Perfil
                 </button>
-                <div class="menu__contenido">
-                    <a href="#">Mi Feed</a>
-                    <a href="#">Matches (<span id="contador-matches">3</span>)</a>
-                    <a href="#">Buscar matches</a>
-                </div>
+                    <div class="menu__contenido">
+                        <a href="#">Mi Feed</a>
+                        <a href="#">Matches <span class="menu__contador" id="contador-matches">3</span></a>
+                        <a href="#">Buscar matches</a>
+                    </div>
             </div>
 
             <a href="bar.html" class="menu__enlace menu__enlace--activo">Amaro Bar</a>
@@ -53,10 +53,23 @@
         </div>
     </header>
 
-    <!-- ================= CONTENIDO PRINCIPAL ================= -->
-    <main class="principal">
-       
-    </main>
+     <!-- ================= HERO ================= -->
+    <section class="hero">
+            <img class="hero__foto" src="img/HERO.png" alt="">
+
+            <div class="hero__contenido">
+                <h1 class="hero__titulo">
+                    <img src="img/LOGO.png" aria-hidden="true">
+                </h1>
+
+                <a href="#" class="hero__boton">Pedir cóctel</a>
+
+                <p class="hero__texto">
+                    ¡Dinos qué pides en la barra<br>
+                    y te presentamos a quien bebe lo mismo!
+                </p>
+            </div>
+    </section>
 
     <!-- ================= FOOTER ================= -->
     <footer class="pie">
@@ -94,18 +107,19 @@
         <div class="pie__inferior">
             <div class="pie__vacio" aria-hidden="true"></div>
 
-            <div class="pie__redes" aria-label="Redes sociales">
-                <i class="fa-brands fa-facebook-f" aria-hidden="true"></i>
-                <i class="fa-brands fa-instagram" aria-hidden="true"></i>
-                <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
-                <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
-                <i class="fa-brands fa-spotify" aria-hidden="true"></i>
-            </div>
+            <div class="pie__centro">      
+                <div class="pie__redes" aria-label="Redes sociales">
+                    <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+                    <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                    <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+                    <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+                    <i class="fa-brands fa-spotify" aria-hidden="true"></i>
+                </div>
                 <p class="pie__copy">© 2026 - Amaro</p>
-            </div>
+            </div>      
 
             <div class="pie__logo">
-                <img src="img/logo menu.png" alt="Amaro">
+                <img src="img/LOGO.png" alt="Amaro">
             </div>
         </div>
     </footer>
