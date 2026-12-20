@@ -7,7 +7,8 @@ const btnNext = document.getElementById('match-siguiente');
 const matches = leerMatches();
 let actual = 0;
 let slides = [];
-
+const DURACION = 350;   // ms del fundido
+const PAUSA = 120; 
 function crear(etiqueta, clase, texto) {
     const e = document.createElement(etiqueta);
     e.className = clase;
@@ -49,12 +50,91 @@ function crearTarjeta(m, i) {
 
 function posicionRelativa(i) {
     const n = slides.length;
-    let d = ((i - actual) % n + n) % n;   
-    if (d > n / 2) d -= n;                
+    let d = ((i - actual) % n + n) % n;   // distancia circular: 0..n-1
+    if (d > n / 2) d -= n;                // pasa a negativo si está "detrás"
     return d;
 }
 
+function limpiarAnimacion(s) {
+    if (s._anim) {
+        s._anim.onfinish = null;
+        s._anim.cancel();
+        s._anim = null;
+    }
+    s.style.transition = '';
+}
 
+// Coloca la tarjeta en su sitio sin que se deslice
+function colocar(s, pos) {
+    s.style.transition = 'none';
+    s.style.setProperty('--pos', pos);
+    s.style.zIndex = 10 - Math.abs(pos);
+    s.classList.toggle('match--oculta', Math.abs(pos) > 1);
+    void s.offsetWidth;
+    s.style.transition = '';
+}
+
+// Fundido de salida
+function salir(s, alTerminar) {
+    s.style.zIndex = 1;
+    s.style.transition = 'none';
+    const a = s.animate(
+        [{ opacity: 1 }, { opacity: 0 }],
+        { duration: DURACION, easing: 'ease', fill: 'forwards' }
+    );
+    s._anim = a;
+    a.onfinish = () => {
+        alTerminar();
+        a.cancel();
+        if (s._anim === a) s._anim = null;
+    };
+}
+
+// Fundido de entrada
+function entrar(s, retraso) {
+    s._anim = s.animate(
+        [{ opacity: 0 }, { opacity: 1 }],
+        { duration: DURACION, delay: retraso, easing: 'ease', fill: 'backwards' }
+    );
+}
+
+function pintar() {
+    slides.forEach((s, i) => {
+        const pos = posicionRelativa(i);
+        const previa = s.dataset.pos === undefined ? pos : Number(s.dataset.pos);
+        s.dataset.pos = pos;
+
+        s.classList.toggle('match--activa', pos === 0);
+        s.querySelector('.match__boton').textContent = pos === 0 ? 'Concretar cita' : 'Ver cita';
+
+        limpiarAnimacion(s);
+
+        const eraVisible = Math.abs(previa) <= 1;
+        const seraVisible = Math.abs(pos) <= 1;
+        const vuelta = eraVisible && seraVisible && Math.abs(pos - previa) > 1;
+
+        if (eraVisible && !seraVisible) {
+            salir(s, () => colocar(s, pos));
+        } else if (vuelta) {
+            salir(s, () => {
+                colocar(s, pos);
+                entrar(s, PAUSA);
+            });
+        } else if (!eraVisible && seraVisible) {
+            colocar(s, pos);
+            entrar(s, DURACION / 2);
+        } else if (!seraVisible) {
+            colocar(s, pos);
+        } else {
+            s.style.setProperty('--pos', pos);
+            s.style.zIndex = 10 - Math.abs(pos);
+        }
+    });
+
+    const visibilidad = slides.length > 1 ? 'visible' : 'hidden';
+    btnPrev.style.visibility = visibilidad;
+    btnNext.style.visibility = visibilidad;
+}   
 function mover(delta) {
     const n = slides.length;
     if (n < 2) return;
