@@ -1,5 +1,11 @@
 $(document).ready(function () {
 
+
+    // ================= 0. CONTADOR DE MATCHES =================
+    var matchesGuardados = JSON.parse(localStorage.getItem("amaroMatches")) || [];
+    $("#contador-matches").text(matchesGuardados.length);
+
+
     // ================= 1. MENÚ DESPLEGABLE Y HAMBURGUESA =================
     $(".menu__titulo").on("click", function (e) {
         e.stopPropagation();
@@ -18,13 +24,13 @@ $(document).ready(function () {
     });
 
     $(".menu-btn").on("click", function () {
-        $(".menu").stop(true, true).slideToggle(200);
+        $(".menu").toggleClass("abierto");
         $(this).find("i").toggleClass("fa-bars fa-xmark");
     });
 
     $(window).on("resize", function () {
         if ($(window).width() > 768) {
-            $(".menu").removeAttr("style");
+            $(".menu").removeClass("abierto").removeAttr("style");
             $(".menu-btn i").removeClass("fa-xmark").addClass("fa-bars");
         }
     });
@@ -37,6 +43,8 @@ $(document).ready(function () {
     var actual = 0;
 
     if (total > 0) {
+        slides.hide().eq(0).show();
+
         function mostrar(indiceSlide) {
             slides.eq(actual).stop(true, true).fadeOut(400);
             actual = indiceSlide;
@@ -44,32 +52,30 @@ $(document).ready(function () {
         }
 
         function siguiente() {
-            var n = actual + 1;
-            if (n === total) {
-                n = 0;
-            }
+            var n = (actual + 1) % total;
             mostrar(n);
         }
 
         function anterior() {
-            var n = actual - 1;
-            if (n < 0) {
-                n = total - 1;
-            }
+            var n = (actual - 1 + total) % total;
             mostrar(n);
         }
 
-        var automatico = setInterval(siguiente, 3000);
-        var espera;
+        var automatico = null;
+        var espera = null;
+
+        function iniciarAutomatico() {
+            clearInterval(automatico);
+            automatico = setInterval(siguiente, 3500);
+        }
 
         function pausar() {
             clearInterval(automatico);
             clearTimeout(espera);
-
-            espera = setTimeout(function () {
-                automatico = setInterval(siguiente, 3000);
-            }, 5000);
+            espera = setTimeout(iniciarAutomatico, 5000);
         }
+
+        iniciarAutomatico();
 
         botonNext.on("click", function () {
             siguiente();

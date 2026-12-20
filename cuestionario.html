@@ -16,11 +16,13 @@
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
+
+
     <!-- ================= CABECERA Y MENU ================= -->
     <header class="cabecera">
         <div class="cabecera__marca">
             <a href="index.html" class="cabecera__logo" aria-label="Inicio Amaro">
-                <img src="img/logo menu.png" alt="Logo Amaro">
+                <img src="img/LOGO MENU.png" alt="Logo Amaro">
             </a>
             <span class="cabecera__edad" aria-label="Solo mayores de 18 años">+18</span>
         </div>
@@ -28,16 +30,17 @@
         <nav class="menu" aria-label="Navegación principal">
             <div class="menu__item">
                 <button type="button" class="menu__titulo" aria-expanded="false">
-                    Perfil
+                    <span>Perfil</span>
                 </button>
-                    <div class="menu__contenido">
-                        <a href="#">Mi Feed</a>
-                        <a href="#">Matches <span class="menu__contador" id="contador-matches">3</span></a>
-                        <a href="#">Buscar matches</a>
-                    </div>
+                <div class="menu__contenido">
+                    <a href="perfil.html">Mi Feed</a>
+                    <a href="matches.html">Matches <span class="menu__contador" id="contador-matches">0</span></a>
+                    <a href="citas.html">Modificar citas</a>
+                    <a href="index.html">Buscar matches</a>
+                </div>
             </div>
 
-            <a href="bar.html" class="menu__enlace menu__enlace--activo">Amaro Bar</a>
+            <a href="bar.html" class="menu__enlace">Amaro Bar</a>
         </nav>
 
         <div class="cabecera__acciones">
@@ -49,7 +52,7 @@
                 <i class="fa-solid fa-bars"></i>
             </button>
         </div>
-    </header>   
+    </header>
 
 
     <!-- ================= CUESTIONARIO ================= -->
@@ -134,8 +137,8 @@
                 <ul class="pie__lista">
                     <li>Términos y condiciones</li>
                     <li>Política de Privacidad</li>
-                    <li><a href="#newsletter">Contacte con nosotros</a></li>
-                    <li><a href="#mapa">Mapa del sitio</a></li>
+                    <li><a href="bar.html#newsletter">Contacte con nosotros</a></li>
+                    <li><a href="bar.html#mapa">Mapa del sitio</a></li>
                 </ul>
             </div>
 
