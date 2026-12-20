@@ -6,6 +6,12 @@ $(document).ready(function () {
     $("#contador-matches").text(matchesGuardados.length);
 
 
+    // ================= 0.5 SUBRAYAR ENLACE ACTIVO DEL MENÚ =================
+    var paginaActual = window.location.pathname.split("/").pop() || "index.html";
+    $(".menu a").removeClass("menu__enlace--activo");
+    $('.menu a[href="' + paginaActual + '"]').addClass("menu__enlace--activo");
+
+
     // ================= 1. MENÚ DESPLEGABLE Y HAMBURGUESA =================
     $(".menu__titulo").on("click", function (e) {
         e.stopPropagation();

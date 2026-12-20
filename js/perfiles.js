@@ -12,6 +12,25 @@ $(function () {
     let perfiles = [];
     let actual = 0;
 
+    // Respaldo automático por si RandomUser falla o da error 429
+    const respaldoMujeres = [
+        { foto: 'img/mujer1.png', nombre: 'Victoria', edad: 25, ciudad: 'Madrid', usuario: '@victoriasanchez' },
+        { foto: 'img/mujer2.png', nombre: 'Lucía', edad: 24, ciudad: 'Barcelona', usuario: '@luciarodriguez' },
+        { foto: 'img/mujer3.png', nombre: 'Julia', edad: 27, ciudad: 'Valencia', usuario: '@juliaromero' },
+        { foto: 'img/mujer4.png', nombre: 'Elena', edad: 26, ciudad: 'Sevilla', usuario: '@elenamartin' },
+        { foto: 'img/mujer5.png', nombre: 'Sofía', edad: 23, ciudad: 'Bilbao', usuario: '@sofiagarcia' },
+        { foto: 'img/mujer6.png', nombre: 'Carmen', edad: 28, ciudad: 'Málaga', usuario: '@carmenlopez' }
+    ];
+
+    const respaldoHombres = [
+        { foto: 'img/hombre1.png', nombre: 'Cristian', edad: 29, ciudad: 'Madrid', usuario: '@cristianmartinez' },
+        { foto: 'img/hombre2.png', nombre: 'Hugo', edad: 26, ciudad: 'Barcelona', usuario: '@hugoruiz' },
+        { foto: 'img/hombre3.png', nombre: 'Daniel', edad: 27, ciudad: 'Valencia', usuario: '@danieltorres' },
+        { foto: 'img/hombre4.png', nombre: 'Pablo', edad: 25, ciudad: 'Sevilla', usuario: '@pablodiaz' },
+        { foto: 'img/hombre5.png', nombre: 'Álvaro', edad: 30, ciudad: 'Bilbao', usuario: '@alvaromoreno' },
+        { foto: 'img/hombre6.png', nombre: 'Mateo', edad: 24, ciudad: 'Málaga', usuario: '@mateogomez' }
+    ];
+
 
     // 3. FUNCIONES
     function quitarTildes(texto) {
@@ -31,6 +50,20 @@ $(function () {
                 usuario: '@' + quitarTildes(nombre + apellido).toLowerCase().replace(/\s+/g, '')
             };
         });
+    }
+
+    function usarRespaldo() {
+        if (genero === 'female') {
+            perfiles = respaldoMujeres;
+        } else if (genero === 'male') {
+            perfiles = respaldoHombres;
+        } else {
+            perfiles = [];
+            for (let i = 0; i < respaldoMujeres.length; i++) {
+                perfiles.push(respaldoMujeres[i], respaldoHombres[i]);
+            }
+        }
+        mostrarPerfil();
     }
 
     function mostrarPerfil() {
@@ -58,18 +91,18 @@ $(function () {
     }
 
 
-    // 4. PEDIR LOS PERFILES A RANDOMUSER.ME
+    // 4. PEDIR LOS PERFILES A RANDOMUSER.ME (CON RESPALDO SI FALLA)
     if (genero === 'female') {
         $.getJSON(API_PERFILES + 'female', function (datos) {
             perfiles = crearPerfiles(datos.results, 'mujer');
             mostrarPerfil();
-        });
+        }).fail(usarRespaldo);
 
     } else if (genero === 'male') {
         $.getJSON(API_PERFILES + 'male', function (datos) {
             perfiles = crearPerfiles(datos.results, 'hombre');
             mostrarPerfil();
-        });
+        }).fail(usarRespaldo);
 
     } else {
         $.when(
@@ -84,7 +117,7 @@ $(function () {
                 perfiles.push(mujeres[i], hombres[i]);
             }
             mostrarPerfil();
-        });
+        }).fail(usarRespaldo);
     }
 
 
@@ -132,7 +165,6 @@ $(function () {
         cambiarPerfilConAnimacion('anterior');
     });
 
-    // AQUÍ VA EL BLOQUE QUE BUSCABAS: guardar match y sumar +1 al contador
     $('#btn-invitar').on('click', function () {
         if (perfiles.length === 0) return;
 
