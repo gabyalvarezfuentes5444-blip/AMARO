@@ -47,25 +47,22 @@ function crearTarjeta(m, i) {
     return art;
 }
 
-function pintar() {
-    slides.forEach((s, i) => {
-        const pos = i - actual;
-        s.style.setProperty('--pos', pos);
-        s.style.zIndex = 10 - Math.abs(pos);
-        s.classList.toggle('match--activa', pos === 0);
-        s.classList.toggle('match--oculta', Math.abs(pos) > 1);
-        s.querySelector('.match__boton').textContent = pos === 0 ? 'Concretar cita' : 'Ver cita';
-    });
-    btnPrev.style.visibility = actual === 0 ? 'hidden' : 'visible';
-    btnNext.style.visibility = actual === slides.length - 1 ? 'hidden' : 'visible';
+function posicionRelativa(i) {
+    const n = slides.length;
+    let d = ((i - actual) % n + n) % n;   
+    if (d > n / 2) d -= n;                
+    return d;
 }
 
+
 function mover(delta) {
-    const nuevo = actual + delta;
-    if (nuevo < 0 || nuevo > slides.length - 1) return;
-    actual = nuevo;
+    const n = slides.length;
+    if (n < 2) return;
+    actual = (actual + delta + n) % n;
     pintar();
 }
+
+
 
 if (matches.length === 0) {
     vacio.hidden = false;
