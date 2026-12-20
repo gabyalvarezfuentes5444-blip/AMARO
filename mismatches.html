@@ -46,3 +46,72 @@
             </button>
         </div>
     </header>
+    <section class="matches">
+        <section class="matches__carrusel" id="carrusel-matches" aria-label="Tus matches" hidden>
+            <button type="button" class="matches__flecha matches__flecha--prev" id="match-anterior" aria-label="Match anterior">
+                <i class="fa-solid fa-caret-left"></i>
+            </button>
+
+            <div class="matches__pista" id="matches-pista"></div>
+
+            <button type="button" class="matches__flecha matches__flecha--next" id="match-siguiente" aria-label="Match siguiente">
+                <i class="fa-solid fa-caret-right"></i>
+            </button>
+        </section>
+
+        <div class="matches__vacio" id="matches-vacio" hidden>
+            <p>Todavía no tienes matches.</p>
+            <p><a href="perfiles.html">Buscar matches</a></p>
+        </div>
+    </section>
+
+    <footer class="pie">
+        <div class="pie__columnas">
+            <div class="pie__bloque">
+                <h2 class="pie__titulo">Nuestra empresa</h2>
+                <ul class="pie__lista">
+                    <li>Términos y condiciones</li>
+                    <li>Política de Privacidad</li>
+                    <li><a href="#newsletter">Contacte con nosotros</a></li>
+                    <li><a href="#mapa">Mapa del sitio</a></li>
+                </ul>
+            </div>
+            <div class="pie__bloque">
+                <h2 class="pie__titulo">Su cuenta</h2>
+                <ul class="pie__lista">
+                    <li><a href="#">Iniciar sesión</a></li>
+                    <li><a href="#">Crear una cuenta</a></li>
+                </ul>
+            </div>
+            <div class="pie__bloque">
+                <h2 class="pie__titulo">Información del bar</h2>
+                <ul class="pie__lista">
+                    <li>Amaro</li>
+                    <li>España</li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="pie__inferior">
+            <div class="pie__vacio" aria-hidden="true"></div>
+            <div class="pie__centro">
+                <div class="pie__redes" aria-label="Redes sociales">
+                    <i class="fa-brands fa-facebook" aria-hidden="true"></i>
+                    <i class="fa-brands fa-instagram" aria-hidden="true"></i>
+                    <i class="fa-brands fa-tiktok" aria-hidden="true"></i>
+                    <i class="fa-brands fa-x-twitter" aria-hidden="true"></i>
+                    <i class="fa-brands fa-spotify" aria-hidden="true"></i>
+                </div>
+                <p class="pie__copy">© 2026 - Amaro</p>
+            </div>
+            <div class="pie__logo">
+                <img src="img/LOGO.png" alt="Amaro">
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/almacen.js"></script>
+    <script src="js/script.js"></script>
+    <script src="js/matches.js"></script>
+</body>
+</html>
