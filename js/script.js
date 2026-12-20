@@ -1,6 +1,5 @@
 $(document).ready(function () {
 
-
     // ================= 0. CONTADOR DE MATCHES =================
     var matchesGuardados = JSON.parse(localStorage.getItem("amaroMatches")) || [];
     $("#contador-matches").text(matchesGuardados.length);
@@ -40,6 +39,7 @@ $(document).ready(function () {
             $(".menu-btn i").removeClass("fa-xmark").addClass("fa-bars");
         }
     });
+
 
     // ================= 2. CARRUSEL HERO =================
     var slides = $(".slide");
@@ -94,6 +94,7 @@ $(document).ready(function () {
         });
     }
 
+
     // ================= 3. MAPA INTERACTIVO CON LEAFLET =================
     var mapa = null;
 
@@ -119,20 +120,18 @@ $(document).ready(function () {
             .bindPopup("<strong>Amaro Bar</strong><br>C. de San Mateo, 6, Centro, 28004 Madrid");
     }
 
+
     // ================= 4. ACORDEONES =================
     $(".acordeon__titulo").on("click", function () {
         var $titulo = $(this);
         var $contenido = $titulo.next(".acordeon__contenido");
         var estaAbierto = $titulo.hasClass("abierto");
 
-        // Cierra los demás acordeones
         $(".acordeon__contenido").not($contenido).stop(true, true).slideUp(250);
         $(".acordeon__titulo").not($titulo).removeClass("abierto").attr("aria-expanded", "false");
 
-        // Abre o cierra
         $titulo.toggleClass("abierto").attr("aria-expanded", !estaAbierto);
         $contenido.stop(true, true).slideToggle(250, function () {
-        
             if (!estaAbierto && mapa && $contenido.find("#mapa-bar").length > 0) {
                 mapa.invalidateSize();
                 mapa.setView([40.4258, -3.7003], 16);
@@ -140,13 +139,13 @@ $(document).ready(function () {
         });
     });
 
-    // Si pulsan mapa del sitio en el footer, abre automáticamente dónde encontrarnos
     $('a[href="#mapa"]').on("click", function () {
         var $botonMapa = $("#mapa .acordeon__titulo");
         if (!$botonMapa.hasClass("abierto")) {
             $botonMapa.trigger("click");
         }
     });
+
 
     // ================= 5. NEWSLETTER =================
     $("#form-newsletter").on("submit", function (e) {
@@ -177,6 +176,7 @@ $(document).ready(function () {
         this.reset();
     });
 
+
     // ================= 6. ANIMACIÓN AL SCROLL (AOS) =================
     if (typeof AOS !== "undefined") {
         AOS.init({
@@ -187,112 +187,238 @@ $(document).ready(function () {
 
 
     // ================= 7. MODIFICAR Y CONFIRMAR CITAS (citas.html) =================
-    if ($(".citas").length > 0) {
+    if ($("#lista-citas").length > 0) {
+        var $contenedorCitas = $("#lista-citas");
+        var listaCitas = JSON.parse(localStorage.getItem("amaroMatches")) || [];
 
-        // Cargar usuarios desde RandomUser con nuestras fotos
-        fetch("https://randomuser.me/api/?results=3&gender=female&nat=es")
-            .then(function (respuesta) {
-                if (!respuesta.ok) {
-                    throw new Error("No se pudieron cargar los perfiles");
+        if (listaCitas.length === 0) {
+            $contenedorCitas.append(
+                '<div class="matches__vacio">' +
+                    '<p>Todavía no tienes matches para concretar una cita.</p>' +
+                    '<p><a href="index.html">Pedir un cóctel y buscar matches</a></p>' +
+                '</div>'
+            );
+        } else {
+            listaCitas.forEach(function (persona, i) {
+                var tieneCita = !!persona.cita;
+                var abierta = i === 0 && !tieneCita;
+                var claseAbierta = abierta ? " cita-card--abierta" : "";
+                var textoCabecera = tieneCita
+                    ? "Cita confirmada con " + persona.usuario + " en Amaro Bar"
+                    : "Concreta una cita con " + persona.usuario + " en Amaro Bar";
+
+                var dias = ["18/12", "19/12", "20/12"];
+                var turnos = ["19:30", "21:00", "22:30"];
+                var zonas = ["Barra", "Salón lounge", "Terraza exterior"];
+
+                function crearBotones(opciones, valorGuardado) {
+                    return opciones.map(function (op) {
+                        var activo = valorGuardado === op;
+                        return '<button type="button" class="cita-card__opcion' +
+                            (activo ? " cita-card__opcion--activa" : "") +
+                            '" aria-pressed="' + activo + '">' + op + "</button>";
+                    }).join("");
                 }
-                return respuesta.json();
-            })
-            .then(function (datos) {
-                var $tarjetas = $(".cita-card");
 
-                datos.results.forEach(function (persona, indice) {
-                    var $card = $tarjetas.eq(indice);
-                    if ($card.length === 0) return;
+                var tarjetaHTML =
+                    '<article class="cita-card' + claseAbierta + '" data-indice="' + i + '" data-usuario="' + persona.usuario + '">' +
+                        '<div class="cita-card__cabecera">' +
+                            '<img src="' + persona.foto + '" alt="Foto de perfil de ' + persona.nombre + '" class="cita-card__foto">' +
+                            '<h2 class="cita-card__texto">' + textoCabecera + "</h2>" +
+                        "</div>" +
 
-                
-                    var usuarioLimpio = (persona.name.first + persona.name.last)
-                        .toLowerCase()
-                        .normalize("NFD")
-                        .replace(/[\u0300-\u036f]/g, "")
-                        .replace(/\s+/g, "");
-                    var arroba = "@" + usuarioLimpio;
+                        '<div class="cita-card__acciones-cerrada">' +
+                            '<button type="button" class="cita-card__boton cita-card__btn-modificar">' +
+                                (tieneCita ? "Modificar cita" : "Concretar cita") +
+                            "</button>" +
+                        "</div>" +
 
-                    
-                    $card.attr("data-usuario", arroba).data("usuario", arroba);
-                    $card.find(".cita-card__foto").attr("alt", "Foto de perfil de " + persona.name.first + " " + persona.name.last);
+                        '<div class="cita-card__cuerpo">' +
+                            '<form class="cita-card__form" novalidate>' +
+                                '<div class="cita-card__grupo" data-campo="dia">' +
+                                    '<p class="cita-card__etiqueta">Día</p>' +
+                                    crearBotones(dias, tieneCita ? persona.cita.dia : "") +
+                                "</div>" +
 
-                    if ($card.hasClass("cita-card--abierta")) {
-                        $card.find(".cita-card__texto").text("Concreta una cita con " + arroba + " en Amaro Bar");
-                    } else {
-                        $card.find(".cita-card__texto").text("Cita confirmada con " + arroba + " en Amaro Bar");
-                    }
+                                '<div class="cita-card__grupo" data-campo="turno">' +
+                                    '<p class="cita-card__etiqueta">Turno</p>' +
+                                    crearBotones(turnos, tieneCita ? persona.cita.turno : "") +
+                                "</div>" +
+
+                                '<div class="cita-card__grupo" data-campo="zona">' +
+                                    '<p class="cita-card__etiqueta">Zona del local</p>' +
+                                    crearBotones(zonas, tieneCita ? persona.cita.zona : "") +
+                                "</div>" +
+
+                                '<div class="cita-card__grupo cita-card__grupo--correo">' +
+                                    '<label for="correo-' + i + '" class="cita-card__etiqueta">Correo</label>' +
+                                    '<input type="email" id="correo-' + i + '" name="correo" class="cita-card__input" placeholder="tu@correo.com" value="' + (tieneCita ? persona.cita.correo : "") + '" required>' +
+                                "</div>" +
+
+                                '<button type="submit" class="cita-card__boton">Confirmar cita</button>' +
+
+                                '<div class="cita-card__check">' +
+                                    '<input type="checkbox" id="codigo-' + i + '" name="aceptar-codigo"' + (tieneCita ? " checked" : "") + ' required>' +
+                                    '<label for="codigo-' + i + '">Acepto el Código de Conducta y Espacio Seguro</label>' +
+                                "</div>" +
+
+                                '<p class="cita-card__mensaje" aria-live="polite"></p>' +
+                            "</form>" +
+                        "</div>" +
+                    "</article>";
+
+                $contenedorCitas.append(tarjetaHTML);
+            });
+
+            $contenedorCitas.on("click", ".cita-card__opcion", function () {
+                var $opcion = $(this);
+                $opcion
+                    .addClass("cita-card__opcion--activa")
+                    .attr("aria-pressed", "true")
+                    .siblings(".cita-card__opcion")
+                    .removeClass("cita-card__opcion--activa")
+                    .attr("aria-pressed", "false");
+            });
+
+            $contenedorCitas.on("click", ".cita-card__btn-modificar", function () {
+                var $card = $(this).closest(".cita-card");
+                var usuario = $card.data("usuario");
+
+                $(".cita-card").not($card).each(function () {
+                    var $otra = $(this);
+                    var idxOtra = $otra.data("indice");
+                    var otroUsuario = $otra.data("usuario");
+                    var yaConfirmada = !!listaCitas[idxOtra].cita;
+
+                    $otra.removeClass("cita-card--abierta");
+                    $otra.find(".cita-card__cuerpo").stop(true, true).slideUp(250);
+                    $otra.find(".cita-card__acciones-cerrada").fadeIn(200);
+                    $otra.find(".cita-card__btn-modificar").text(yaConfirmada ? "Modificar cita" : "Concretar cita");
+                    $otra.find(".cita-card__texto").text(
+                        (yaConfirmada ? "Cita confirmada con " : "Concreta una cita con ") + otroUsuario + " en Amaro Bar"
+                    );
                 });
-            })
-            .catch(function (error) {
-                console.warn("Usando datos de respaldo en citas:", error);
+
+                $card.addClass("cita-card--abierta");
+                $card.find(".cita-card__acciones-cerrada").hide();
+                $card.find(".cita-card__texto").text("Concreta una cita con " + usuario + " en Amaro Bar");
+                $card.find(".cita-card__mensaje").text("");
+                $card.find(".cita-card__cuerpo").stop(true, true).slideDown(250);
             });
 
-        // Seleccionar filtros de cita
-        $(".cita-card__opcion").on("click", function () {
-            var $opcion = $(this);
-            $opcion
-                .addClass("cita-card__opcion--activa")
-                .attr("aria-pressed", "true")
-                .siblings(".cita-card__opcion")
-                .removeClass("cita-card__opcion--activa")
-                .attr("aria-pressed", "false");
-        });
+            $contenedorCitas.on("submit", ".cita-card__form", function (e) {
+                e.preventDefault();
 
-        // Abrir una cita confirmada para modificarla 
-        $(".cita-card__btn-modificar").on("click", function () {
-            var $card = $(this).closest(".cita-card");
-            var usuario = $card.data("usuario");
+                var $form = $(this);
+                var $card = $form.closest(".cita-card");
+                var indice = $card.data("indice");
+                var usuario = $card.data("usuario");
 
-            $(".cita-card").not($card).each(function () {
-                var $otra = $(this);
-                var otroUsuario = $otra.data("usuario");
-                $otra.removeClass("cita-card--abierta");
-                $otra.find(".cita-card__cuerpo").stop(true, true).slideUp(250);
-                $otra.find(".cita-card__acciones-cerrada").fadeIn(200);
-                $otra.find(".cita-card__texto").text("Cita confirmada con " + otroUsuario + " en Amaro Bar");
+                var dia = $form.find('[data-campo="dia"] .cita-card__opcion--activa').text();
+                var turno = $form.find('[data-campo="turno"] .cita-card__opcion--activa').text();
+                var zona = $form.find('[data-campo="zona"] .cita-card__opcion--activa').text();
+                var correo = $form.find(".cita-card__input").val().trim();
+                var aceptado = $form.find('input[type="checkbox"]').is(":checked");
+                var $mensaje = $form.find(".cita-card__mensaje");
+
+                if (!dia || !turno || !zona) {
+                    $mensaje.text("Selecciona un día, un turno y una zona del local antes de confirmar.");
+                    return;
+                }
+
+                if (correo === "" || correo.indexOf("@") === -1 || correo.indexOf(".") === -1) {
+                    $mensaje.text("Introduce una dirección de correo válida para recibir tu código de entrada.");
+                    return;
+                }
+
+                if (!aceptado) {
+                    $mensaje.text("Debes aceptar el Código de Conducta y Espacio Seguro.");
+                    return;
+                }
+
+                listaCitas[indice].cita = {
+                    dia: dia,
+                    turno: turno,
+                    zona: zona,
+                    correo: correo
+                };
+                localStorage.setItem("amaroMatches", JSON.stringify(listaCitas));
+
+                $card.find(".cita-card__texto").text("Cita confirmada con " + usuario + " en Amaro Bar");
+                $mensaje.text("Cita Confirmada (" + dia + " a las " + turno + " en " + zona + "). Enseña tu código de entrada que te hemos enviado al correo para entrar en puerta y recibir vuestras dos copas de bienvenida.");
             });
-
-            $card.addClass("cita-card--abierta");
-            $card.find(".cita-card__acciones-cerrada").hide();
-            $card.find(".cita-card__texto").text("Concreta una cita con " + usuario + " en Amaro Bar");
-            $card.find(".cita-card__mensaje").text("");
-            $card.find(".cita-card__cuerpo").stop(true, true).slideDown(250);
-        });
-
-        // Validar y confirmar cita con jquery
-        $(".cita-card__form").on("submit", function (e) {
-            e.preventDefault();
-
-            var $form = $(this);
-            var $card = $form.closest(".cita-card");
-            var usuario = $card.data("usuario");
-
-            var dia = $form.find('[data-campo="dia"] .cita-card__opcion--activa').text();
-            var turno = $form.find('[data-campo="turno"] .cita-card__opcion--activa').text();
-            var zona = $form.find('[data-campo="zona"] .cita-card__opcion--activa').text();
-            var correo = $form.find(".cita-card__input").val().trim();
-            var aceptado = $form.find('input[type="checkbox"]').is(":checked");
-            var $mensaje = $form.find(".cita-card__mensaje");
-
-            if (!dia || !turno || !zona) {
-                $mensaje.text("Selecciona un día, un turno y una zona del local antes de confirmar.");
-                return;
-            }
-
-            if (correo === "" || correo.indexOf("@") === -1 || correo.indexOf(".") === -1) {
-                $mensaje.text("Introduce una dirección de correo válida para recibir tu código de entrada.");
-                return;
-            }
-
-            if (!aceptado) {
-                $mensaje.text("Debes aceptar el Código de Conducta y Espacio Seguro.");
-                return;
-            }
-
-            $card.find(".cita-card__texto").text("Cita confirmada con " + usuario + " en Amaro Bar");
-            $mensaje.text("Cita Confirmada (" + dia + " a las " + turno + " en " + zona + "). Enseña tu código de entrada que te hemos enviado al correo para entrar en puerta y recibir vuestras dos copas de bienvenida.");
-        });
+        }
     }
 
+
+    // ================= 8. MATCHES (matches.html) =================
+    if ($("#carrusel-matches").length > 0) {
+        var listaMatches = JSON.parse(localStorage.getItem("amaroMatches")) || [];
+        var actualMatch = 0;
+        var animandoMatch = false;
+        var $tarjetaMatch = $("#tarjeta-match");
+
+        if (listaMatches.length === 0) {
+            $("#matches-vacio").show();
+        } else {
+            $("#carrusel-matches").show();
+
+            if (listaMatches.length === 1) {
+                $("#match-anterior, #match-siguiente").hide();
+            }
+
+            function mostrarMatch() {
+                var m = listaMatches[actualMatch];
+                $("#match-foto").attr("src", m.foto).attr("alt", m.nombre);
+                $("#match-lugar").text("España, " + m.ciudad + ".");
+                $("#match-nombre").text(m.nombre);
+                $("#match-edad").text(m.edad);
+                $("#match-usuario").text(m.usuario);
+                $("#match-coctel").text(m.coctel);
+            }
+
+            function cambiarMatchConAnimacion(direccion) {
+                if (listaMatches.length <= 1 || animandoMatch) return;
+                animandoMatch = true;
+
+                var claseSalida = direccion === "siguiente" ? "tarjeta--izq" : "tarjeta--der";
+                var claseEntrada = direccion === "siguiente" ? "tarjeta--der" : "tarjeta--izq";
+
+                $tarjetaMatch.addClass(claseSalida);
+
+                setTimeout(function () {
+                    if (direccion === "siguiente") {
+                        actualMatch = (actualMatch + 1) % listaMatches.length;
+                    } else {
+                        actualMatch = (actualMatch - 1 + listaMatches.length) % listaMatches.length;
+                    }
+                    mostrarMatch();
+
+                    $tarjetaMatch
+                        .addClass("tarjeta--sin-transicion")
+                        .removeClass(claseSalida)
+                        .addClass(claseEntrada);
+
+                    void $tarjetaMatch[0].offsetWidth;
+
+                    $tarjetaMatch.removeClass("tarjeta--sin-transicion " + claseEntrada);
+
+                    setTimeout(function () {
+                        animandoMatch = false;
+                    }, 320);
+                }, 260);
+            }
+
+            mostrarMatch();
+
+            $("#match-siguiente").on("click", function () {
+                cambiarMatchConAnimacion("siguiente");
+            });
+
+            $("#match-anterior").on("click", function () {
+                cambiarMatchConAnimacion("anterior");
+            });
+        }
+    }
 
 });

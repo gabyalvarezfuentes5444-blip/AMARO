@@ -1,18 +1,16 @@
 $(function () {
 
-    // 1. LEER EL CÓCTEL Y EL GÉNERO DE LA DIRECCIÓN
+    // 1. LEER EL CÓCTEL Y EL GÉNERO DE LA URL
     const parametros = new URLSearchParams(window.location.search);
     const coctel = parametros.get('coctel') || 'lo mismo';
-    const genero = parametros.get('genero') || '';
+    const genero = (parametros.get('genero') || '').toLowerCase();
 
-
-    // 2. VARIABLES
+    // 2. VARIABLES Y RESPALDO (si RandomUser falla o tarda)
     const API_PERFILES = 'https://randomuser.me/api/?nat=es&results=9&gender=';
 
     let perfiles = [];
     let actual = 0;
 
-    // Respaldo automático por si RandomUser falla o da error 429
     const respaldoMujeres = [
         { foto: 'img/mujer1.png', nombre: 'Victoria', edad: 25, ciudad: 'Madrid', usuario: '@victoriasanchez' },
         { foto: 'img/mujer2.png', nombre: 'Lucía', edad: 24, ciudad: 'Barcelona', usuario: '@luciarodriguez' },
@@ -30,7 +28,6 @@ $(function () {
         { foto: 'img/hombre5.png', nombre: 'Álvaro', edad: 30, ciudad: 'Bilbao', usuario: '@alvaromoreno' },
         { foto: 'img/hombre6.png', nombre: 'Mateo', edad: 24, ciudad: 'Málaga', usuario: '@mateogomez' }
     ];
-
 
     // 3. FUNCIONES
     function quitarTildes(texto) {
@@ -67,6 +64,7 @@ $(function () {
     }
 
     function mostrarPerfil() {
+        if (perfiles.length === 0) return;
         const perfil = perfiles[actual];
 
         $('#perfil-foto').attr('src', perfil.foto).attr('alt', perfil.nombre);
@@ -90,38 +88,62 @@ $(function () {
         }
     }
 
-
-    // 4. PEDIR LOS PERFILES A RANDOMUSER.ME (CON RESPALDO SI FALLA)
-    if (genero === 'female') {
-        $.getJSON(API_PERFILES + 'female', function (datos) {
-            perfiles = crearPerfiles(datos.results, 'mujer');
-            mostrarPerfil();
-        }).fail(usarRespaldo);
-
-    } else if (genero === 'male') {
-        $.getJSON(API_PERFILES + 'male', function (datos) {
-            perfiles = crearPerfiles(datos.results, 'hombre');
-            mostrarPerfil();
-        }).fail(usarRespaldo);
-
-    } else {
-        $.when(
-            $.getJSON(API_PERFILES + 'female'),
-            $.getJSON(API_PERFILES + 'male')
-        ).done(function (respuestaMujeres, respuestaHombres) {
-            const mujeres = crearPerfiles(respuestaMujeres[0].results, 'mujer');
-            const hombres = crearPerfiles(respuestaHombres[0].results, 'hombre');
-
-            perfiles = [];
-            for (let i = 0; i < 9; i++) {
-                perfiles.push(mujeres[i], hombres[i]);
-            }
-            mostrarPerfil();
-        }).fail(usarRespaldo);
+    function pedirGenero(g) {
+        return $.ajax({
+            url: API_PERFILES + g,
+            dataType: 'json',
+            timeout: 3500
+        });
     }
 
+    // 4. CARGAR PERFILES SEGÚN EL FILTRO (MUJERES / HOMBRES / TODOS)
+    if (genero === 'female') {
+        pedirGenero('female')
+            .done(function (datos) {
+                if (!datos || !datos.results || datos.results.length === 0) {
+                    usarRespaldo();
+                    return;
+                }
+                perfiles = crearPerfiles(datos.results, 'mujer');
+                mostrarPerfil();
+            })
+            .fail(usarRespaldo);
 
-    // 5. BOTONES CON ANIMACIÓN DE DESLIZADO
+    } else if (genero === 'male') {
+        pedirGenero('male')
+            .done(function (datos) {
+                if (!datos || !datos.results || datos.results.length === 0) {
+                    usarRespaldo();
+                    return;
+                }
+                perfiles = crearPerfiles(datos.results, 'hombre');
+                mostrarPerfil();
+            })
+            .fail(usarRespaldo);
+
+    } else {
+        $.when(pedirGenero('female'), pedirGenero('male'))
+            .done(function (respMujeres, respHombres) {
+                const datosM = respMujeres[0];
+                const datosH = respHombres[0];
+                if (!datosM || !datosM.results || !datosH || !datosH.results) {
+                    usarRespaldo();
+                    return;
+                }
+                const mujeres = crearPerfiles(datosM.results, 'mujer');
+                const hombres = crearPerfiles(datosH.results, 'hombre');
+
+                perfiles = [];
+                const total = Math.min(mujeres.length, hombres.length);
+                for (let i = 0; i < total; i++) {
+                    perfiles.push(mujeres[i], hombres[i]);
+                }
+                mostrarPerfil();
+            })
+            .fail(usarRespaldo);
+    }
+
+    // 5. BOTONES CON ANIMACIÓN TIPO TINDER
     let animando = false;
     const $tarjeta = $('.tarjeta');
 

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Matches</title>
+    <title>Matches — Amaro</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -16,7 +16,7 @@
     <header class="cabecera">
         <div class="cabecera__marca">
             <a href="index.html" class="cabecera__logo" aria-label="Inicio Amaro">
-                <img src="img/logo menu.png" alt="Logo Amaro">
+                <img src="img/LOGO MENU.png" alt="Logo Amaro">
             </a>
             <span class="cabecera__edad" aria-label="Solo mayores de 18 años">+18</span>
         </div>
@@ -30,7 +30,7 @@
                     <a href="perfil.html">Mi Feed</a>
                     <a href="matches.html" class="menu__enlace--activo">Matches <span class="menu__contador" id="contador-matches">0</span></a>
                     <a href="citas.html">Modificar citas</a>
-                    <a href="perfiles.html">Buscar matches</a>
+                    <a href="index.html">Buscar matches</a>
                 </div>
             </div>
 
@@ -46,24 +46,49 @@
             </button>
         </div>
     </header>
-    <section class="matches">
-        <section class="matches__carrusel" id="carrusel-matches" aria-label="Tus matches" hidden>
-            <button type="button" class="matches__flecha matches__flecha--prev" id="match-anterior" aria-label="Match anterior">
+
+    <main class="perfiles">
+        <!-- Carrusel con los matches guardados -->
+        <div class="perfiles__carrusel" id="carrusel-matches" style="display: none;">
+            <button type="button" class="perfiles__flecha" id="match-anterior" aria-label="Match anterior">
                 <i class="fa-solid fa-caret-left"></i>
             </button>
 
-            <div class="matches__pista" id="matches-pista"></div>
+            <article class="tarjeta" id="tarjeta-match">
+                <img class="tarjeta__foto" id="match-foto" src="img/mujer1.png" alt="">
 
-            <button type="button" class="matches__flecha matches__flecha--next" id="match-siguiente" aria-label="Match siguiente">
+                <div class="tarjeta__info">
+                    <p class="tarjeta__lugar" id="match-lugar"></p>
+
+                    <h1 class="tarjeta__nombre">
+                        <span id="match-nombre"></span>
+                        <span class="tarjeta__edad" id="match-edad"></span>
+                    </h1>
+
+                    <p class="tarjeta__texto">
+                        <span id="match-usuario"></span> también pide
+                        <span id="match-coctel"></span>.
+                    </p>
+
+                    <div class="tarjeta__botones" style="grid-template-columns: 1fr;">
+                        <a href="citas.html" class="tarjeta__invitar" style="display:flex; align-items:center; justify-content:center; text-decoration:none;">
+                            Concretar cita
+                        </a>
+                    </div>
+                </div>
+            </article>
+
+            <button type="button" class="perfiles__flecha" id="match-siguiente" aria-label="Match siguiente">
                 <i class="fa-solid fa-caret-right"></i>
             </button>
-        </section>
-
-        <div class="matches__vacio" id="matches-vacio" hidden>
-            <p>Todavía no tienes matches.</p>
-            <p><a href="perfiles.html">Buscar matches</a></p>
         </div>
-    </section>
+
+        <!-- Estado vacío si aún no has hecho ningún match -->
+        <div class="matches__vacio" id="matches-vacio" style="display: none;">
+            <p>Todavía no tienes matches.</p>
+            <p><a href="index.html">Pedir un cóctel y buscar matches</a></p>
+        </div>
+    </main>
 
     <footer class="pie">
         <div class="pie__columnas">
@@ -72,8 +97,8 @@
                 <ul class="pie__lista">
                     <li>Términos y condiciones</li>
                     <li>Política de Privacidad</li>
-                    <li><a href="#newsletter">Contacte con nosotros</a></li>
-                    <li><a href="#mapa">Mapa del sitio</a></li>
+                    <li><a href="bar.html#newsletter">Contacte con nosotros</a></li>
+                    <li><a href="bar.html#mapa">Mapa del sitio</a></li>
                 </ul>
             </div>
             <div class="pie__bloque">
@@ -111,8 +136,6 @@
     </footer>
 
     <script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
-    <script src="js/almacen.js"></script>
     <script src="js/script.js"></script>
-    <script src="js/matches.js"></script>
 </body>
 </html>
