@@ -1,9 +1,20 @@
 $(function () {
 
-    /* =====================================================
-       MODAL 1: elegir cóctel
+       /* =====================================================
+       MODAL 1: elegir cóctel (solo 3 disponibles)
        ===================================================== */
+    const COCTELES_ACTIVOS = ['Espresso Martini', 'Mojito', 'Non_Alcoholic'];
+
+    // Marca las demás como no disponibles
+    $('#modal-cocteles .modal__opcion').each(function () {
+        if (!COCTELES_ACTIVOS.includes($(this).data('coctel'))) {
+            $(this).addClass('modal__opcion--inactiva').attr('aria-disabled', 'true');
+        }
+    });
+
     $('#modal-cocteles .modal__opcion').on('click', function () {
+        if (!COCTELES_ACTIVOS.includes($(this).data('coctel'))) return;   // no hace nada
+
         $('#modal-cocteles .modal__opcion').removeClass('modal__opcion--activa');
         $(this).addClass('modal__opcion--activa');
     });
@@ -25,6 +36,7 @@ $(function () {
         coctelElegido = bebida.strDrink;
 
         $('#coctel-foto').attr('src', bebida.strDrinkThumb).attr('alt', bebida.strDrink);
+        $('#coctel-foto').toggle(!!bebida.strDrinkThumb);
         $('#coctel-nombre').text(bebida.strDrink);
         $('#coctel-vaso').text(bebida.strGlass || 'Vaso clásico');
         $('#coctel-alcohol').text(bebida.strAlcoholic === 'Alcoholic' ? 'Con alcohol' : 'Sin alcohol');
@@ -37,22 +49,64 @@ $(function () {
                 ingredientes.push(ingrediente);
             }
         }
-        $('#coctel-ingredientes').text(ingredientes.join(', ') + '.');
+       $('#coctel-ingredientes').text(ingredientes.length ? ingredientes.join(', ') + '.' : 'Consúltalo en la carta del bar.');  
 
         $('#modal-cocteles').removeClass('modal--activa');
         $('#modal-detalle').addClass('modal--activa');
     }
 
+       // Pide a la API con un máximo de 4 segundos
+    function pedirApi(url, alExito, alFallo) {
+        $.ajax({ url: API_COCTELES + url, dataType: 'json', timeout: 4000 })
+            .done(alExito)
+            .fail(alFallo);
+    }
+
+    // Datos mínimos para seguir con el cuestionario si la API no responde
+    function coctelDeRespaldo(clave, nombre) {
+        return {
+            strDrink: clave === 'Non_Alcoholic' ? 'Piña Colada 0,0' : nombre,
+            strDrinkThumb: fotosCocteles[clave] || '',
+            strGlass: 'Vaso clásico',
+            strAlcoholic: clave === 'Non_Alcoholic' ? 'Non alcoholic' : 'Alcoholic',
+            strCategory: 'Cocktail'
+        };
+    }
+
     $('#btn-buscar-coctel').on('click', function () {
-        const coctel = $('#modal-cocteles .modal__opcion--activa').data('coctel');
+        const $activo = $('#modal-cocteles .modal__opcion--activa');
+        const coctel = $activo.data('coctel');
 
         if (!coctel) {
             alert('Selecciona primero un cóctel de la lista.');
             return;
         }
 
+        const nombre = $activo.text().trim();
+        const $boton = $(this).prop('disabled', true).text('Buscando...');
+
+        function terminar() {
+            $boton.prop('disabled', false).text('Buscar');
+        }
+
+        function respaldo() {
+            let clave = coctel;
+            let nombreFinal = nombre;
+
+            if (coctel === 'random') {
+                const $otros = $('#modal-cocteles .modal__opcion').not('[data-coctel="random"]');
+                const $uno = $otros.eq(Math.floor(Math.random() * $otros.length));
+                clave = $uno.data('coctel');
+                nombreFinal = $uno.text().trim();
+            }
+
+            terminar();
+            mostrarCoctel(coctelDeRespaldo(clave, nombreFinal));
+        }
+
         if (coctel === 'Non_Alcoholic') {
-            $.getJSON(API_COCTELES + 'lookup.php?i=17207', function (datos) {
+            pedirApi('lookup.php?i=17207', function (datos) {
+                if (!datos.drinks) { respaldo(); return; }
                 const bebida = datos.drinks[0];
                 bebida.strDrink = 'Piña Colada 0,0';
                 bebida.strAlcoholic = 'Non alcoholic';
@@ -64,24 +118,30 @@ $(function () {
                     }
                 }
                 bebida.strDrinkThumb = fotosCocteles[coctel];
+                terminar();
                 mostrarCoctel(bebida);
-            });
+            }, respaldo);
+
         } else if (coctel === 'random') {
-            $.getJSON(API_COCTELES + 'random.php', function (datos) {
+            pedirApi('random.php', function (datos) {
+                if (!datos.drinks) { respaldo(); return; }
+                terminar();
                 mostrarCoctel(datos.drinks[0]);
-            });
+            }, respaldo);
+
         } else {
-            $.getJSON(API_COCTELES + 'search.php?s=' + encodeURIComponent(coctel), function (datos) {
+            pedirApi('search.php?s=' + encodeURIComponent(coctel), function (datos) {
                 if (!datos.drinks || datos.drinks.length === 0) {
-                    alert('No se encontró ese cóctel en la carta.');
+                    respaldo();
                     return;
                 }
                 const bebida = datos.drinks[0];
                 if (fotosCocteles[coctel]) {
                     bebida.strDrinkThumb = fotosCocteles[coctel];
                 }
+                terminar();
                 mostrarCoctel(bebida);
-            });
+            }, respaldo);
         }
     });
 
